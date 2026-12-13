@@ -51,6 +51,13 @@ find "${STAGE}" -name '.DS_Store' -delete
 find "${STAGE}" -name '*.map' -delete
 find "${STAGE}" -name '.git*' -delete
 
+# The plugin only reads spreadsheets: no writer or chart classes are shipped.
+PHPSPREADSHEET="${STAGE}/vendor-prefixed/phpoffice/phpspreadsheet/src/PhpSpreadsheet"
+rm -rf "${PHPSPREADSHEET}/Writer" "${PHPSPREADSHEET}/Chart"
+find "${STAGE}/vendor-prefixed" -name '*.md' ! -iname 'LICENSE*' -delete
+find "${STAGE}/vendor-prefixed" -type d -name '.*' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -name '.*' -type f -delete
+
 rm -f "${OUT}"
 ( cd "${TMP}" && zip -qr "${OUT}" "${SLUG}" )
 
