@@ -83,7 +83,10 @@ find "${STAGE}/vendor-prefixed" -name 'phpstan*' -delete
 find "${STAGE}/vendor-prefixed" -name 'psalm*' -delete
 
 rm -f "${OUT}"
-( cd "${TMP}" && zip -qr "${OUT}" "${SLUG}" )
+# Stamp every entry so two builds of the same tree produce the same SHA.
+find "${TMP}" -exec touch -t 202001010000 {} +
+
+( cd "${TMP}" && zip -qrX "${OUT}" "${SLUG}" )
 
 SIZE="$(du -h "${OUT}" | cut -f1)"
 BYTES="$(stat -f%z "${OUT}")"

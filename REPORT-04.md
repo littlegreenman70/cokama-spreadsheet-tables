@@ -10,6 +10,8 @@ Part A of prompt 04. Version stays 1.2.21.
 
 No licence code, no Freemius, no trial and no locked features were added or changed. The free plugin stays complete on its own.
 
+These hashes are reproducible: `bin/build-zip.sh` stamps every staged file to one fixed timestamp and zips with `-X`, so rebuilding the same tree gives the same SHA.
+
 ## Checks
 
 - `composer lint`: 0 errors, 0 warnings.
@@ -19,7 +21,7 @@ No licence code, no Freemius, no trial and no locked features were added or chan
 - Playwright: 7 tests pass, 8 capture-only tests skipped by design.
 - Plugin Check on the unzipped zip: 0 errors, 0 warnings.
 - `bin/check-suppressions.sh`: 0.
-- Zip: `~/Downloads/cokama-spreadsheet-tables.zip`, 2,594,100 bytes, SHA-256 `86884a2445e89396c7f05639e8e5308291712b4d47b5c5f2795c6e4b75d0821b`.
+- Zip: `~/Downloads/cokama-spreadsheet-tables.zip`, 2,503,984 bytes, SHA-256 `ab857b2f23117a85e59cfcf3361bec44307b9dd066980dc2ad898e148aab052e`.
 
 ## Done gate
 
@@ -35,6 +37,6 @@ No licence code, no Freemius, no trial and no locked features were added or chan
 | Plugin Check 0/0 | PASS | 0 errors, 0 warnings on the unzipped zip |
 | check-suppressions = 0 | PASS | `bin/check-suppressions.sh`: 0 |
 | Readme reviewer-eye read | PASS | Charts removed; Pro mentioned once |
-| Zip built, unzipped, verified, size, SHA | PASS | 2,594,100 bytes, SHA-256 `86884a2445e89396c7f05639e8e5308291712b4d47b5c5f2795c6e4b75d0821b` |
+| Zip built, unzipped, verified, size, SHA | PASS | 2,503,984 bytes, SHA-256 `ab857b2f23117a85e59cfcf3361bec44307b9dd066980dc2ad898e148aab052e` |
 | Screenshots taken and looked at | PASS | Existing clean set, checked against `contact-sheet.png` |
 | PR opened | PASS | Existing PR, checks re-run after this commit |

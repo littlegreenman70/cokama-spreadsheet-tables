@@ -33,4 +33,4 @@
 - readme.txt and the free plugin's Pro line no longer promise charts. Charts are not in Pro 1.2.21, so they are not mentioned until they ship.
 - Front-end pager hides Previous / Page 1 of 1 / Next when a table fits on one page. The row count stays visible.
 - Tables list keeps the shortcode and Copy button on one line. The code shrinks with an ellipsis instead of wrapping.
-- Release zip rebuilt and checked: 2,594,100 bytes, SHA-256 `86884a2445e89396c7f05639e8e5308291712b4d47b5c5f2795c6e4b75d0821b`.
+- Release zip rebuilt and checked: 2,503,984 bytes, SHA-256 `ab857b2f23117a85e59cfcf3361bec44307b9dd066980dc2ad898e148aab052e`.

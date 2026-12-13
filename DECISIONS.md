@@ -40,3 +40,5 @@
 - **A one-page table has no pager.** Previous and Next do nothing when there is one page, and "Page 1 of 1" is noise. The pager is hidden, the row count is not.
 - **The list shortcode shrinks instead of wrapping.** The code element is `nowrap` with ellipsis and the Copy button refuses to shrink, so the pair stays on one line in the Title column.
 - **Charts are not named until they exist.** The Pro add-on does not ship charts in 1.2.21, so both the free readme and its one Pro line name editing, exports, filters and live data only.
+
+- **Zips are stamped before they are written.** `bin/build-zip.sh` sets every staged file to one fixed timestamp and zips with `-X`, so two builds of the same tree produce the same SHA. Before this, every rebuild changed the hash and made the reported SHA unverifiable.
