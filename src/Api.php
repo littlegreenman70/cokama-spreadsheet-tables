@@ -152,13 +152,14 @@ final class Api {
 	/**
 	 * Build a table from a stored payload array.
 	 *
-	 * @param array<string,mixed> $data Payload.
+	 * @param array<string,mixed> $data   Payload.
+	 * @param array<string,mixed> $limits Optional caps: max_cells, max_columns, max_styles.
 	 * @return object
 	 */
-	public static function from_array( array $data ) {
+	public static function from_array( array $data, array $limits = array() ) {
 		$class = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Model\\TableData';
 
-		return $class::from_array( $data );
+		return $class::from_array( $data, $limits );
 	}
 
 	/**
@@ -268,5 +269,47 @@ final class Api {
 	 */
 	public static function export_rows( $table, array $settings, array $only = array() ) {
 		return Exporter::rows( $table, $settings, $only );
+	}
+
+	/**
+	 * The engine's cron health report, for add-ons that fetch on a schedule.
+	 *
+	 * @param string $prefix Option prefix the add-on records its heartbeat under.
+	 * @return array<string,mixed>
+	 */
+	public static function cron_health( $prefix = 'cokama_import' ) {
+		$store  = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Storage\\Store';
+		$health = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Schedule\\CronHealth';
+		$store  = new $store( sanitize_key( (string) $prefix ) );
+		$health = new $health( $store );
+
+		return $health->report();
+	}
+
+	/**
+	 * Record that a scheduled job ran, so cron health can see it.
+	 *
+	 * @param string $prefix Option prefix the add-on records its heartbeat under.
+	 * @return void
+	 */
+	public static function cron_beat( $prefix = 'cokama_import' ) {
+		$store  = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Storage\\Store';
+		$health = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Schedule\\CronHealth';
+		$store  = new $store( sanitize_key( (string) $prefix ) );
+		$health = new $health( $store );
+		$health->beat();
+	}
+
+	/**
+	 * Apply the engine's row filter to a table.
+	 *
+	 * @param object              $table  TableData.
+	 * @param array<string,mixed> $config Filter configuration.
+	 * @return object Filtered TableData.
+	 */
+	public static function apply_row_filter( $table, array $config ) {
+		$class = 'Cokama\\SpreadsheetTables\\Vendor\\Cokama\\Import\\Mapping\\RowFilter';
+
+		return ( new $class( $config ) )->apply( $table );
 	}
 }

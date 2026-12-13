@@ -13,6 +13,7 @@
 - Elementor display widget, Cokama category, per-page overrides, Pro style-control hook.
 - Settings page, privacy disclosure, conditional uninstall.
 - Hooks documented in `docs/hooks.md`.
+- Public add-on API in `src/Api.php`, documented in `docs/hooks.md`: `from_array()` limits, `cron_health()` / `cron_beat()`, and `apply_row_filter()`. No Pro wording, no locked UI; they are generic extension points.
 - PHPUnit: 10 unit, 19 integration, including the public `Api` round trip (save, read, CSV, rows, delete) and XLSX output read back with PhpSpreadsheet. WPCS, PHP 7.4 compat, PHPStan level 6, suppression audit.
 - Playwright: 10 tests on `www.cokama.new` (WordPress 7.2), including Elementor, phone cards, numeric sorting, broken file, URL refusal and re-import append. The same suite passes against the unzipped release zip.
 - Screenshots retaken for wordpress.org (prompt 03): twelve images in readme order covering the sheet's own look, real table names, admin screens without other plugins' notices, cropped front-end shots and 390 px phone cards, plus `contact-sheet.png`. `.wordpress-org/` holds `screenshot-1.png` to `screenshot-12.png`.

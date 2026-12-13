@@ -195,3 +195,25 @@ var indexes = CokamaST.filtered( root );
 
 Every render dispatches `cokama-st:rendered` on the wrapper with
 `detail = { matches, page, pages, shown }`.
+
+`Api::from_array( $data, $limits )` accepts the engine's optional caps
+(`max_cells`, `max_columns`, `max_styles`) so an editor can save a table larger
+than the defaults. Omit `$limits` for the engine defaults.
+
+Scheduled add-ons can report through the engine's cron health helper:
+
+```php
+Api::cron_health( 'cokama_stp' ); // message, last_run, curl_command, wget_command, looks_ok
+Api::cron_beat( 'cokama_stp' );   // call once per cron run
+```
+
+Row filters from the engine are available without reaching into its classes:
+
+```php
+$filtered = Api::apply_row_filter( $table, array(
+	'match' => 'and',
+	'rules' => array(
+		array( 'column' => 'symbol', 'operator' => 'one_of', 'value' => array( 'AAPL', 'TSLA' ) ),
+	),
+) );
+```
