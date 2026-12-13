@@ -1,0 +1,12 @@
+/vendor/
+/vendor-prefixed/
+/node_modules/
+/tests/wordpress/
+/test-results/
+/tests/e2e/.auth/
+.phpunit.result.cache
+*.log
+.DS_Store
+/tmp/
+
+/docs/screenshots/contact-sheet.png
