@@ -58,6 +58,10 @@
 	gap: 0.5rem;
 }
 
+.cokama-st__pager[hidden] {
+	display: none;
+}
+
 .cokama-st__pager button {
 	padding: 0.35rem 0.7rem;
 	border: 1px solid var(--cst-border);

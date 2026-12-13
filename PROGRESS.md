@@ -27,3 +27,10 @@
 - Claude runs `bin/smoke-test.sh 7.4` and `bin/smoke-test.sh 8.4` in the cloud (Docker is not on this Mac).
 - Cormac checks the name on wordpress.org, then submits.
 - After the import-core PR is merged, change `cokama/import-core` from `dev-feature/import-core-1.2.21` to a tagged release and rebuild.
+
+## Prompt 04 follow-ups
+
+- readme.txt and the free plugin's Pro line no longer promise charts. Charts are not in Pro 1.2.21, so they are not mentioned until they ship.
+- Front-end pager hides Previous / Page 1 of 1 / Next when a table fits on one page. The row count stays visible.
+- Tables list keeps the shortcode and Copy button on one line. The code shrinks with an ellipsis instead of wrapping.
+- Release zip rebuilt and checked: 2,594,100 bytes, SHA-256 `572e45f274573336826a40367803a6c624dfb63471649bfc13b6d6e35ef9c442`.

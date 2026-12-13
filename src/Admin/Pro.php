@@ -43,7 +43,7 @@ final class Pro {
 
 		echo '<p class="cokama-st-pro">';
 		echo '<a href="' . esc_url( self::URL ) . '" rel="noopener noreferrer" target="_blank">';
-		echo esc_html__( 'Want editing, exports, charts and live data? Cokama All Access: every Cokama Pro plugin, $10/year + VAT, 30-day money-back →', 'cokama-spreadsheet-tables' );
+		echo esc_html__( 'Want editing, exports, filters and live data? Cokama All Access: every Cokama Pro plugin, $10/year + VAT, 30-day money-back →', 'cokama-spreadsheet-tables' );
 		echo '</a> ';
 		echo '<button type="button" class="button-link cokama-st-pro__dismiss">' . esc_html__( 'Dismiss', 'cokama-spreadsheet-tables' ) . '</button>';
 		echo '</p>';

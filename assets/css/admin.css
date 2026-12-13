@@ -32,6 +32,32 @@
 	gap: 0.4rem;
 }
 
+/* The shortcode and its Copy button stay on one line inside the list cell.
+   The code is allowed to shrink with an ellipsis rather than wrap onto a
+   second line. */
+.column-title .cokama-st-shortcode {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	max-width: 100%;
+}
+
+.column-title .cokama-st-shortcode code {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: #f6f7f7;
+	padding: 0.15rem 0.4rem;
+	border-radius: 3px;
+}
+
+.column-title .cokama-st-shortcode .button {
+	flex: 0 0 auto;
+}
+
 .cokama-st-shortcode-cell code {
 	background: #f6f7f7;
 	padding: 0.15rem 0.4rem;

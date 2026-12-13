@@ -420,6 +420,12 @@
 		this.pageLabel.textContent = template.replace('{page}', String(this.page)).replace('{pages}', String(this.pages));
 		this.previous.disabled = this.page <= 1;
 		this.next.disabled = this.page >= this.pages;
+
+		// A single page needs no Previous / Page 1 of 1 / Next furniture. The row
+		// count stays visible either way.
+		var single = this.pages <= 1;
+		this.pager.hidden = single;
+		this.pager.setAttribute('aria-hidden', single ? 'true' : 'false');
 	};
 
 	Table.prototype.showEmptyRow = function (empty) {
