@@ -117,6 +117,9 @@ final class Renderer {
 		if ( ! empty( $settings['sticky_first'] ) ) {
 			$classes[] = 'cokama-st--sticky-first';
 		}
+		if ( ! empty( $settings['borders'] ) ) {
+			$classes[] = 'cokama-st--bordered';
+		}
 		$extra = isset( $overrides['class'] ) ? preg_split( '/\s+/', (string) $overrides['class'] ) : array();
 		foreach ( (array) $extra as $class ) {
 			$class = sanitize_html_class( (string) $class );
@@ -339,6 +342,17 @@ final class Renderer {
 			$phone = sanitize_key( (string) $overrides['phone'] );
 			if ( array_key_exists( $phone, Config::phone_modes() ) ) {
 				$settings['phone'] = $phone;
+			}
+		}
+
+		if ( isset( $overrides['theme'] ) && '' !== (string) $overrides['theme'] ) {
+			$theme = sanitize_key( (string) $overrides['theme'] );
+			$known = array( 'keep' => true );
+			foreach ( Config::presets() as $preset_id => $preset ) {
+				$known[ (string) $preset_id ] = true;
+			}
+			if ( isset( $known[ $theme ] ) ) {
+				$settings['preset'] = $theme;
 			}
 		}
 

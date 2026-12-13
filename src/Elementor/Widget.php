@@ -205,6 +205,21 @@ final class Widget extends \Elementor\Widget_Base {
 			)
 		);
 
+		$themes = array( '' => __( 'Use the table setting', 'cokama-spreadsheet-tables' ) );
+		foreach ( \Cokama\SpreadsheetTables\Support\Config::presets() as $preset_id => $preset ) {
+			$themes[ (string) $preset_id ] = (string) $preset['label'];
+		}
+
+		$this->add_control(
+			'cokama_st_theme',
+			array(
+				'label'   => __( 'Theme for this placement', 'cokama-spreadsheet-tables' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'options' => $themes,
+				'default' => '',
+			)
+		);
+
 		$this->add_control(
 			'cokama_st_columns',
 			array(
@@ -258,6 +273,7 @@ final class Widget extends \Elementor\Widget_Base {
 					'paging'  => isset( $settings['cokama_st_paging'] ) ? (string) $settings['cokama_st_paging'] : '',
 					'rows'    => isset( $settings['cokama_st_rows'] ) ? (string) $settings['cokama_st_rows'] : '',
 					'phone'   => isset( $settings['cokama_st_phone'] ) ? (string) $settings['cokama_st_phone'] : '',
+					'theme'   => isset( $settings['cokama_st_theme'] ) ? (string) $settings['cokama_st_theme'] : '',
 					'columns' => $columns,
 				)
 			)

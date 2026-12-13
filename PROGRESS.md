@@ -34,3 +34,9 @@
 - Front-end pager hides Previous / Page 1 of 1 / Next when a table fits on one page. The row count stays visible.
 - Tables list keeps the shortcode and Copy button on one line. The code shrinks with an ellipsis instead of wrapping.
 - Release zip rebuilt and checked: 2,503,984 bytes, SHA-256 `ab857b2f23117a85e59cfcf3361bec44307b9dd066980dc2ad898e148aab052e`.
+
+## 1.2.21 themes (prompt 05)
+- Done: Tables now uses the shared six-theme engine (`Cokama\Import\Theme\Theme`) with an accent colour, a per-placement `theme` override in shortcode, block and Elementor, live preview tokens, AA contrast against the theme background, and a borders setting.
+- Done: legacy `bordered` and `dark` presets migrate once; tests cover the themes and the migration.
+- Done: theme contact sheet in `docs/screenshots/theme-contact-sheet.png`; wizard step 3 screenshot retaken.
+- Next: rebuild the zip and run Plugin Check.

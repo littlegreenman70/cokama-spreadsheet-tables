@@ -64,4 +64,26 @@ final class CssTest extends WP_UnitTestCase {
 
 		$this->assertStringNotContainsString( '.cokama-st-s1{', $css );
 	}
+
+	/**
+	 * Every shared theme emits its tokens, and every theme is readable with
+	 * the default accent.
+	 *
+	 * @return void
+	 */
+	public function test_every_theme_renders_with_readable_defaults() {
+		$table = new TableData(
+			array(
+				'columns' => array( array( 'key' => 'a', 'label' => 'A' ) ),
+				'rows'    => array( array( array( 'v' => 'x' ) ) ),
+			)
+		);
+
+		foreach ( array( 'clean', 'minimal', 'striped', 'bold', 'dark', 'soft' ) as $theme ) {
+			$css = Css::build( 'cokama-table-9', array( 'preset' => $theme, 'accent' => '#2271b1' ), $table );
+			$this->assertStringContainsString( '#cokama-table-9{', $css, $theme );
+			$this->assertStringContainsString( '--cst-line:', $css, $theme );
+			$this->assertSame( '', \Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme::warning( $theme, '#2271b1' ), $theme );
+		}
+	}
 }

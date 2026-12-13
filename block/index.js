@@ -123,6 +123,22 @@
 						setAttributes({ phone: value });
 					}
 				}),
+				el(SelectControl, {
+					label: __('Theme for this placement', 'cokama-spreadsheet-tables'),
+					value: attributes.theme,
+					options: [
+						{ label: __('Use the table setting', 'cokama-spreadsheet-tables'), value: '' },
+						{ label: __('Clean', 'cokama-spreadsheet-tables'), value: 'clean' },
+						{ label: __('Minimal', 'cokama-spreadsheet-tables'), value: 'minimal' },
+						{ label: __('Striped', 'cokama-spreadsheet-tables'), value: 'striped' },
+						{ label: __('Bold', 'cokama-spreadsheet-tables'), value: 'bold' },
+						{ label: __('Dark', 'cokama-spreadsheet-tables'), value: 'dark' },
+						{ label: __('Soft cards', 'cokama-spreadsheet-tables'), value: 'soft' }
+					],
+					onChange: function (value) {
+						setAttributes({ theme: value });
+					}
+				}),
 				el(TextControl, {
 					label: __('Rows per page', 'cokama-spreadsheet-tables'),
 					type: 'number',

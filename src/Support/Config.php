@@ -7,6 +7,8 @@
 
 namespace Cokama\SpreadsheetTables\Support;
 
+use Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme;
+
 /**
  * One option row holds every plugin setting.
  */
@@ -26,31 +28,23 @@ final class Config {
 	 */
 	public static function presets() {
 		$presets = array(
-			'keep'     => array(
+			'keep' => array(
 				'label' => __( 'Keep my spreadsheet\'s look', 'cokama-spreadsheet-tables' ),
 				'dot'   => '#f0f6fc',
 			),
-			'clean'    => array(
-				'label' => __( 'Clean', 'cokama-spreadsheet-tables' ),
-				'dot'   => '#ffffff',
-			),
-			'striped'  => array(
-				'label' => __( 'Striped', 'cokama-spreadsheet-tables' ),
-				'dot'   => '#eef2f7',
-			),
-			'bordered' => array(
-				'label' => __( 'Bordered', 'cokama-spreadsheet-tables' ),
-				'dot'   => '#d0d7de',
-			),
-			'dark'     => array(
-				'label' => __( 'Dark header', 'cokama-spreadsheet-tables' ),
-				'dot'   => '#1d2327',
-			),
-			'minimal'  => array(
-				'label' => __( 'Minimal', 'cokama-spreadsheet-tables' ),
-				'dot'   => '#f6f7f7',
-			),
 		);
+
+		// The six shared Cokama themes, so a table matches a timetable or a
+		// ticker on the same page. Pro and the template library add more.
+		foreach ( Theme::themes() as $id => $theme ) {
+			if ( ! is_array( $theme ) ) {
+				continue;
+			}
+			$presets[ (string) $id ] = array(
+				'label' => isset( $theme['label'] ) ? (string) $theme['label'] : (string) $id,
+				'dot'   => isset( $theme['dot'] ) ? (string) $theme['dot'] : '#ffffff',
+			);
+		}
 
 		/**
 		 * Filter the style presets offered in the wizard and the block.
@@ -210,6 +204,7 @@ final class Config {
 		return array(
 			'preset'        => (string) self::get( 'default_preset', 'keep' ),
 			'accent'        => '',
+			'borders'       => false,
 			'phone'         => 'scroll',
 			'phone_hide'    => array(),
 			'sticky_header' => true,

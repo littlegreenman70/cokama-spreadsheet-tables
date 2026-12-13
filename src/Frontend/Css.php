@@ -8,6 +8,7 @@
 namespace Cokama\SpreadsheetTables\Frontend;
 
 use Cokama\SpreadsheetTables\Vendor\Cokama\Import\Model\TableData;
+use Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme;
 
 /**
  * Turns the engine's style dictionary into one small stylesheet per table.
@@ -57,9 +58,17 @@ final class Css {
 			$accent = '#2271b1';
 		}
 
-		$rules = array( '#' . $wrapper . '{--cst-accent:' . $accent . ';}' );
+		$rules = array();
 
-		if ( isset( $settings['preset'] ) && 'keep' === $settings['preset'] ) {
+		$preset = isset( $settings['preset'] ) ? (string) $settings['preset'] : 'keep';
+		$root   = '--cst-accent:' . $accent . ';';
+		if ( 'keep' !== $preset && '' !== $preset ) {
+			// The shared theme tokens, mapped onto this table's own variables.
+			$root .= Theme::css( $preset, $accent, '--cst' );
+		}
+		$rules[] = '#' . $wrapper . '{' . $root . '}';
+
+		if ( 'keep' === $preset ) {
 			foreach ( $table->styles() as $id => $style ) {
 				$id = (string) $id;
 				if ( ! preg_match( '/^s[0-9]+$/', $id ) || ! is_array( $style ) ) {

@@ -84,4 +84,34 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( '#aabbcc', $settings['accent'] );
 		$this->assertMatchesRegularExpression( '/^#[0-9a-f]{6}$/', $bad['accent'] );
 	}
+
+	/**
+	 * Every shared theme is a valid preset, and keep still is.
+	 *
+	 * @return void
+	 */
+	public function test_every_shared_theme_is_a_preset() {
+		$presets = \Cokama\SpreadsheetTables\Support\Config::presets();
+
+		foreach ( array( 'keep', 'clean', 'minimal', 'striped', 'bold', 'dark', 'soft' ) as $id ) {
+			$this->assertArrayHasKey( $id, $presets );
+		}
+	}
+
+	/**
+	 * The old presets migrate once: bordered keeps its borders and dark
+	 * header becomes Bold. A saved Dark theme after the migration stays Dark.
+	 *
+	 * @return void
+	 */
+	public function test_legacy_presets_migrate() {
+		$bordered = Settings::sanitise( array( 'preset' => 'bordered' ) );
+		$dark     = Settings::sanitise( array( 'preset' => 'dark' ) );
+		$current  = Settings::sanitise( array( 'preset' => 'dark', 'settings_version' => 2 ) );
+
+		$this->assertSame( 'clean', $bordered['preset'] );
+		$this->assertTrue( $bordered['borders'] );
+		$this->assertSame( 'bold', $dark['preset'] );
+		$this->assertSame( 'dark', $current['preset'] );
+	}
 }

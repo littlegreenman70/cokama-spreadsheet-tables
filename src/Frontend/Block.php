@@ -73,7 +73,7 @@ final class Block {
 		}
 
 		$overrides = array();
-		foreach ( array( 'search', 'sort', 'paging', 'phone', 'rows', 'columns' ) as $key ) {
+		foreach ( array( 'search', 'sort', 'paging', 'phone', 'rows', 'columns', 'theme' ) as $key ) {
 			if ( isset( $attributes[ $key ] ) && '' !== $attributes[ $key ] ) {
 				$overrides[ $key ] = $attributes[ $key ];
 			}

@@ -74,8 +74,45 @@ async function consent(page) {
 	]);
 }
 
+const FORBIDDEN = [
+	'[class*="cmplz"]',
+	'.e-notice',
+	'#e-admin-top-bar .e-admin-top-bar__notice',
+	'.notice:not(.cokama-notice)',
+	'.elementor-license-banner',
+	'#elementor-notice-bar',
+	'.jupiterx-corner-buttons',
+];
+
+/**
+ * Refuse to capture a page with another plugin's notice or a cookie box on it.
+ *
+ * @param {import('@playwright/test').Page} page Page.
+ */
+async function assertClean(page) {
+	const visible = await page.evaluate((selectors) => {
+		const seen = [];
+		selectors.forEach((selector) => {
+			Array.prototype.forEach.call(document.querySelectorAll(selector), (node) => {
+				const style = window.getComputedStyle(node);
+				const box = node.getBoundingClientRect();
+				if (style.display === 'none' || style.visibility === 'hidden' || box.width === 0 || box.height === 0) {
+					return;
+				}
+				seen.push(selector + ' :: ' + node.className);
+			});
+		});
+		return seen;
+	}, FORBIDDEN);
+
+	if (visible.length) {
+		throw new Error('A notice or cookie box is visible, refusing to screenshot: ' + visible.join(' | '));
+	}
+}
+
 async function shot(page, name, options) {
 	fs.mkdirSync(SHOTS, { recursive: true });
+	await assertClean(page);
 	await page.screenshot(Object.assign({ path: path.join(SHOTS, name) }, options || {}));
 }
 
@@ -84,6 +121,7 @@ function captureUrl(url) {
 }
 
 async function cropShot(page, selector, name, pad = 36) {
+	await assertClean(page);
 	const rect = await page.locator(selector).first().evaluate((el) => {
 		const box = el.getBoundingClientRect();
 		return { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height };

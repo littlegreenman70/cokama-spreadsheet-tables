@@ -146,6 +146,7 @@ final class Plugin {
 						'paging'  => '',
 						'rows'    => '',
 						'phone'   => '',
+						'theme'   => '',
 						'columns' => '',
 						'class'   => '',
 					),

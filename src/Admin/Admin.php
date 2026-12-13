@@ -164,6 +164,14 @@ final class Admin {
 			);
 		}
 
+		$themes       = \Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme::themes();
+		$theme_tokens = array();
+		foreach ( $themes as $id => $theme ) {
+			if ( is_array( $theme ) && isset( $theme['tokens'] ) && is_array( $theme['tokens'] ) ) {
+				$theme_tokens[ (string) $id ] = $theme['tokens'];
+			}
+		}
+
 		$phones = array();
 		foreach ( Config::phone_modes() as $id => $label ) {
 			$phones[] = array(
@@ -190,6 +198,7 @@ final class Admin {
 				'mode'     => null === $initial ? 'add' : 'edit',
 				'initial'  => $initial,
 				'presets'  => $presets,
+				'themes'   => $theme_tokens,
 				'phones'   => $phones,
 				'types'    => $types,
 				'defaults' => Settings::sanitise( array() ),
@@ -475,6 +484,7 @@ final class Admin {
 		echo '<fieldset class="cokama-st-fieldset"><legend>' . esc_html__( 'Behaviour', 'cokama-spreadsheet-tables' ) . '</legend>';
 		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-sticky-header"' . ( ! empty( $settings['sticky_header'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Sticky header row', 'cokama-spreadsheet-tables' ) . '</label>';
 		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-sticky-first"' . ( ! empty( $settings['sticky_first'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Sticky first column', 'cokama-spreadsheet-tables' ) . '</label>';
+		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-borders"' . ( ! empty( $settings['borders'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Cell borders', 'cokama-spreadsheet-tables' ) . '</label>';
 		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-sort"' . ( ! empty( $settings['sort'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Sortable headings', 'cokama-spreadsheet-tables' ) . '</label>';
 		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-search"' . ( ! empty( $settings['search'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Search box', 'cokama-spreadsheet-tables' ) . '</label>';
 		echo '<label class="cokama-st-toggle"><input type="checkbox" id="cokama-st-paging"' . ( ! empty( $settings['paging'] ) ? ' checked' : '' ) . ' /> ' . esc_html__( 'Paging', 'cokama-spreadsheet-tables' ) . '</label>';

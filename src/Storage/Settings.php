@@ -25,7 +25,19 @@ final class Settings {
 		$defaults = Config::table_defaults();
 		$settings = array_merge( $defaults, $settings );
 
-		$preset = (string) $settings['preset'];
+		// Older tables stored "bordered" and "dark" as their own presets.
+		// Those settings predate the shared theme family, so map them once:
+		// bordered becomes Clean with cell borders, dark header becomes Bold.
+		$version = isset( $settings['settings_version'] ) ? (int) $settings['settings_version'] : 1;
+		$preset  = (string) $settings['preset'];
+		if ( $version < 2 ) {
+			if ( 'bordered' === $preset ) {
+				$preset              = 'clean';
+				$settings['borders'] = true;
+			} elseif ( 'dark' === $preset ) {
+				$preset = 'bold';
+			}
+		}
 		if ( ! Config::is_preset( $preset ) ) {
 			$preset = 'keep';
 		}
@@ -65,21 +77,23 @@ final class Settings {
 		);
 
 		return array(
-			'preset'        => $preset,
-			'accent'        => $accent,
-			'phone'         => $phone,
-			'phone_hide'    => array_values( array_unique( $phone_hide ) ),
-			'sticky_header' => ! empty( $settings['sticky_header'] ),
-			'sticky_first'  => ! empty( $settings['sticky_first'] ),
-			'search'        => ! empty( $settings['search'] ),
-			'sort'          => ! empty( $settings['sort'] ),
-			'paging'        => ! empty( $settings['paging'] ),
-			'rows_per_page' => $rows_per_page,
-			'show_updated'  => ! empty( $settings['show_updated'] ),
-			'header_rows'   => $header_rows,
-			'columns'       => Columns::normalise( isset( $settings['columns'] ) ? $settings['columns'] : array() ),
-			'caption'       => isset( $settings['caption'] ) ? sanitize_text_field( (string) $settings['caption'] ) : '',
-			'source'        => $source,
+			'settings_version' => 2,
+			'preset'           => $preset,
+			'accent'           => $accent,
+			'borders'          => ! empty( $settings['borders'] ),
+			'phone'            => $phone,
+			'phone_hide'       => array_values( array_unique( $phone_hide ) ),
+			'sticky_header'    => ! empty( $settings['sticky_header'] ),
+			'sticky_first'     => ! empty( $settings['sticky_first'] ),
+			'search'           => ! empty( $settings['search'] ),
+			'sort'             => ! empty( $settings['sort'] ),
+			'paging'           => ! empty( $settings['paging'] ),
+			'rows_per_page'    => $rows_per_page,
+			'show_updated'     => ! empty( $settings['show_updated'] ),
+			'header_rows'      => $header_rows,
+			'columns'          => Columns::normalise( isset( $settings['columns'] ) ? $settings['columns'] : array() ),
+			'caption'          => isset( $settings['caption'] ) ? sanitize_text_field( (string) $settings['caption'] ) : '',
+			'source'           => $source,
 		);
 	}
 }

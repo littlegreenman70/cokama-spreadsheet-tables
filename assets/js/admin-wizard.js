@@ -449,6 +449,39 @@
 		return input && input.value ? input.value : (state.settings.accent || '#2271b1');
 	}
 
+	function readable(hex) {
+		return contrast(hex, '#ffffff') >= 4.5 ? '#ffffff' : '#1d2327';
+	}
+
+	function themeVars(preset) {
+		var themes = cfg.themes || {};
+		return themes[preset] || null;
+	}
+
+	function applyThemeVars(node, preset) {
+		var tokens = themeVars(preset);
+		if (!tokens) {
+			node.style.setProperty('--cst-accent', accent());
+			return;
+		}
+		var colour = accent();
+		var text = tokens.text || '#1d2327';
+		Object.keys(tokens).forEach(function (key) {
+			var value = tokens[key];
+			if (value === 'accent') {
+				value = colour;
+			} else if (value === 'accent-text') {
+				value = readable(colour);
+			} else if (value === 'text' && key !== 'text') {
+				value = text;
+			}
+			if (value !== '') {
+				node.style.setProperty('--cst-' + key, value);
+			}
+		});
+		node.style.setProperty('--cst-accent', colour);
+	}
+
 	function deviceClass() {
 		return 'cokama-st-preview--' + currentDevice();
 	}
@@ -467,6 +500,9 @@
 		if (checkbox('cokama-st-sticky-first')) {
 			classes.push('cokama-st--sticky-first');
 		}
+		if (checkbox('cokama-st-borders')) {
+			classes.push('cokama-st--bordered');
+		}
 
 		[previewTwo, previewThree].forEach(function (host) {
 			if (!host) {
@@ -477,7 +513,7 @@
 			shell.className = 'cokama-st-preview__shell';
 			var wrapper = document.createElement('div');
 			wrapper.className = classes.join(' ');
-			wrapper.style.setProperty('--cst-accent', accent());
+			applyThemeVars(wrapper, preset);
 			wrapper.appendChild(buildPreviewTable());
 			shell.appendChild(wrapper);
 			if (checkbox('cokama-st-updated')) {
@@ -530,7 +566,10 @@
 		if (!output) {
 			return;
 		}
-		var ratio = contrast(accent(), '#ffffff');
+		var preset = checkedValue('cokama-st-preset', state.settings.preset || 'keep');
+		var tokens = themeVars(preset) || { bg: '#ffffff' };
+		var background = tokens.bg && tokens.bg !== 'transparent' ? tokens.bg : '#ffffff';
+		var ratio = contrast(accent(), background);
 		if (ratio >= 4.5) {
 			output.textContent = '';
 			output.classList.remove('is-warning');
@@ -549,6 +588,7 @@
 		settings.accent = accent();
 		settings.sticky_header = checkbox('cokama-st-sticky-header');
 		settings.sticky_first = checkbox('cokama-st-sticky-first');
+		settings.borders = checkbox('cokama-st-borders');
 		settings.sort = checkbox('cokama-st-sort');
 		settings.search = checkbox('cokama-st-search');
 		settings.paging = checkbox('cokama-st-paging');
@@ -787,7 +827,7 @@
 			});
 		});
 
-		['cokama-st-preset', 'cokama-st-phone', 'cokama-st-sticky-header', 'cokama-st-sticky-first', 'cokama-st-updated'].forEach(function (name) {
+		['cokama-st-preset', 'cokama-st-phone', 'cokama-st-sticky-header', 'cokama-st-sticky-first', 'cokama-st-borders', 'cokama-st-updated'].forEach(function (name) {
 			all('input[name="' + name + '"], #' + name).forEach(function (input) {
 				input.addEventListener('change', renderPreview);
 			});

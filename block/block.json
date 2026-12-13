@@ -6,16 +6,45 @@
 	"category": "widgets",
 	"icon": "editor-table",
 	"description": "Show a table you imported from a spreadsheet.",
-	"keywords": [ "table", "spreadsheet", "cokama" ],
+	"keywords": [
+		"table",
+		"spreadsheet",
+		"cokama"
+	],
 	"textdomain": "cokama-spreadsheet-tables",
 	"attributes": {
-		"tableId": { "type": "number", "default": 0 },
-		"search": { "type": "string", "default": "" },
-		"sort": { "type": "string", "default": "" },
-		"paging": { "type": "string", "default": "" },
-		"rows": { "type": "number", "default": 0 },
-		"phone": { "type": "string", "default": "" },
-		"columns": { "type": "string", "default": "" }
+		"tableId": {
+			"type": "number",
+			"default": 0
+		},
+		"search": {
+			"type": "string",
+			"default": ""
+		},
+		"sort": {
+			"type": "string",
+			"default": ""
+		},
+		"paging": {
+			"type": "string",
+			"default": ""
+		},
+		"rows": {
+			"type": "number",
+			"default": 0
+		},
+		"phone": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "string",
+			"default": ""
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		}
 	},
 	"supports": {
 		"html": false,
