@@ -4,7 +4,6 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = '/opt/homebrew/var/www/www.cokama.new';
-const SHOTS = path.join(__dirname, '..', '..', 'docs', 'screenshots');
 const FIXTURES = path.join(__dirname, '..', 'fixtures');
 const LIST = '/wp-admin/admin.php?page=cokama-spreadsheet-tables';
 
@@ -17,15 +16,10 @@ function tableIds() {
 	return ids ? ids.split(/\s+/).filter(Boolean) : [];
 }
 
-async function shot(page, name, options) {
-	fs.mkdirSync(SHOTS, { recursive: true });
-	await page.screenshot(Object.assign({ path: path.join(SHOTS, name), fullPage: true }, options || {}));
-}
-
 test.describe.configure({ mode: 'serial' });
 
 test.describe('Cokama Spreadsheet Tables', () => {
-	test('empty state screenshot', async ({ page }) => {
+	test('empty state', async ({ page }) => {
 		const ids = tableIds();
 		try {
 			for (const id of ids) {
@@ -33,7 +27,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 			}
 			await page.goto(LIST);
 			await expect(page.getByText('No tables yet')).toBeVisible();
-			await shot(page, '02-empty-state.png');
 		} finally {
 			for (const id of ids) {
 				wp(['post', 'update', id, '--post_status=publish']);
@@ -45,7 +38,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await page.goto(LIST);
 		await expect(page.getByRole('heading', { name: 'Tables' })).toBeVisible();
 		await expect(page.locator('.wp-list-table')).toBeVisible();
-		await shot(page, '01-tables-list.png');
 	});
 
 	test('wizard imports a spreadsheet and the front end works', async ({ page }) => {
@@ -53,17 +45,14 @@ test.describe('Cokama Spreadsheet Tables', () => {
 
 		await page.goto(LIST + '&action=add');
 		await expect(page.locator('.cokama-st-step[data-step="1"]')).toBeVisible();
-		await shot(page, '03-wizard-step-1.png');
 
 		await page.locator('#cokama-st-file').setInputFiles(path.join(FIXTURES, 'sortable.csv'));
 		await page.locator('.cokama-st-next[data-next="2"]').click();
 		await expect(page.locator('.cokama-st-step[data-step="2"]')).toBeVisible();
-		await shot(page, '04-wizard-step-2.png');
 
 		await page.locator('#cokama-st-title').fill(title);
 		await page.locator('.cokama-st-next[data-next="3"]').click();
 		await expect(page.locator('.cokama-st-step[data-step="3"]')).toBeVisible();
-		await shot(page, '05-wizard-step-3.png');
 
 		await page.locator('input[name="cokama-st-preset"][value="striped"]').check();
 		await page.locator('input[name="cokama-st-phone"][value="cards"]').check();
@@ -72,13 +61,11 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await page.locator('#cokama-st-paging').check();
 		await page.locator('#cokama-st-rows').fill('5');
 		await expect(page.locator('#cokama-st-preview-3 table')).toBeVisible();
-		await shot(page, '05b-wizard-step-3-preview.png');
 
 		await page.locator('.cokama-st-next[data-next="4"]').click();
 		await expect(page.locator('.cokama-st-step[data-step="4"]')).toBeVisible();
 		const shortcode = (await page.locator('#cokama-st-done-shortcode').textContent()).trim();
 		expect(shortcode).toMatch(/^\[cokama_table id="\d+"\]$/);
-		await shot(page, '06-wizard-step-4.png');
 
 		const id = shortcode.match(/id="(\d+)"/)[1];
 		const pageId = wp([
@@ -99,7 +86,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await expect(wrapper.locator('table caption')).not.toBeEmpty();
 		await expect(wrapper.locator('.cokama-st__search input')).toBeVisible();
 		await expect(wrapper.locator('.cokama-st__pager')).toBeVisible();
-		await shot(page, '07-frontend-desktop.png');
 
 		const search = wrapper.locator('.cokama-st__search input');
 		await search.fill('zzzz-no-such-value');
@@ -110,7 +96,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		const sortable = wrapper.locator('thead th[data-key] .cokama-st__sort').first();
 		await sortable.click();
 		await expect(wrapper.locator('thead th[aria-sort="ascending"], thead th[aria-sort="descending"]')).toHaveCount(1);
-		await shot(page, '07b-frontend-sorted.png');
 
 		const priceSort = wrapper.locator('thead th[data-key="price"] .cokama-st__sort');
 		await priceSort.click();
@@ -126,7 +111,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await page.reload();
 		await expect(page.locator('#cokama-table-' + id)).toBeVisible();
 		await expect(page.locator('#cokama-table-' + id + ' td').first()).toHaveCSS('display', 'block');
-		await shot(page, '08-frontend-phone-cards.png');
 
 		fs.writeFileSync(path.join(__dirname, '.auth', 'table-id.txt'), id);
 	});
@@ -152,7 +136,6 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await page.locator('.cokama-st-next[data-next="2"]').click();
 		await expect(page.locator('#cokama-st-errors')).toBeVisible();
 		await expect(page.locator('#cokama-st-errors')).not.toBeEmpty();
-		await shot(page, '09-wizard-error.png');
 	});
 
 	test('a local URL is refused with a clear message', async ({ page }) => {
@@ -164,6 +147,5 @@ test.describe('Cokama Spreadsheet Tables', () => {
 		await page.locator('.cokama-st-next[data-next="2"]').click();
 		await expect(page.locator('#cokama-st-errors')).toBeVisible();
 		await expect(page.locator('#cokama-st-errors')).toContainText('Private and local addresses cannot be imported');
-		await shot(page, '10-wizard-local-url-refused.png');
 	});
 });

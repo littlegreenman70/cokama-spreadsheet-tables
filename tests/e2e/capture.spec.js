@@ -1,0 +1,309 @@
+const { test, expect } = require('@playwright/test');
+const { execFileSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+/**
+ * Screenshot capture for the wordpress.org listing.
+ *
+ * Run with: COKAMA_CAPTURE=1 npx playwright test tests/e2e/capture.spec.js
+ *
+ * The spec builds clean, realistic content on the local site: three tables with
+ * real names, pages that show them, and an Elementor page. Other plugins' admin
+ * notices and the cookie banner are suppressed by a capture-only mu-plugin that
+ * only acts when `cokama_capture=1` is in the URL.
+ */
+
+const SITE = '/opt/homebrew/var/www/www.cokama.new';
+const ROOT = path.join(__dirname, '..', '..');
+const SHOTS = path.join(ROOT, 'docs', 'screenshots');
+const FIXTURES = path.join(__dirname, '..', 'fixtures');
+const PAGES = ['Community hall prices', 'Opening hours', 'Class timetable', 'Elementor example'];
+
+function wp(args) {
+	return execFileSync('wp', ['--path=' + SITE].concat(args), {
+		encoding: 'utf8',
+		maxBuffer: 20 * 1024 * 1024,
+		env: Object.assign({}, process.env),
+	}).trim();
+}
+
+function tableIds() {
+	const ids = wp(['post', 'list', '--post_type=cokama_table', '--post_status=any', '--format=ids', '--posts_per_page=-1']);
+	return ids ? ids.split(/\s+/).filter(Boolean) : [];
+}
+
+function pageId(title) {
+	const ids = wp(['post', 'list', '--post_type=page', '--post_status=any', '--title=' + title, '--format=ids', '--posts_per_page=-1']);
+	return ids ? ids.split(/\s+/)[0] : '';
+}
+
+function makeTable(spec) {
+	const env = Object.assign({}, process.env, { COKAMA_CAPTURE_TABLES: JSON.stringify([spec]) });
+	const out = execFileSync('wp', ['--path=' + SITE, 'eval-file', path.join(__dirname, 'helpers', 'make-tables.php')], {
+		encoding: 'utf8',
+		env,
+	}).trim();
+	return JSON.parse(out)[0];
+}
+
+function ensurePage(title, content) {
+	const existing = pageId(title);
+	if (existing) {
+		wp(['post', 'update', existing, '--post_content=' + content, '--post_status=publish']);
+		return existing;
+	}
+	return wp([
+		'post', 'create',
+		'--post_type=page',
+		'--post_status=publish',
+		'--post_title=' + title,
+		'--post_content=' + content,
+		'--porcelain',
+	]);
+}
+
+async function consent(page) {
+	await page.context().addCookies([
+		{ name: 'cmplz_banner-status', value: 'dismissed', domain: 'www.cokama.new', path: '/' },
+		{ name: 'cmplz_consent_status', value: 'allow', domain: 'www.cokama.new', path: '/' },
+		{ name: 'cmplz_functional', value: 'allow', domain: 'www.cokama.new', path: '/' },
+		{ name: 'cmplz_statistics', value: 'deny', domain: 'www.cokama.new', path: '/' },
+		{ name: 'cmplz_preferences', value: 'deny', domain: 'www.cokama.new', path: '/' },
+		{ name: 'cmplz_marketing', value: 'deny', domain: 'www.cokama.new', path: '/' },
+	]);
+}
+
+async function shot(page, name, options) {
+	fs.mkdirSync(SHOTS, { recursive: true });
+	await page.screenshot(Object.assign({ path: path.join(SHOTS, name) }, options || {}));
+}
+
+function captureUrl(url) {
+	return url + (url.indexOf('?') === -1 ? '?' : '&') + 'cokama_capture=1';
+}
+
+async function cropShot(page, selector, name, pad = 36) {
+	const rect = await page.locator(selector).first().evaluate((el) => {
+		const box = el.getBoundingClientRect();
+		return { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height };
+	});
+	const viewport = page.viewportSize();
+	const x = Math.max(0, Math.round(rect.x - pad));
+	const y = Math.max(0, Math.round(rect.y - pad));
+	const width = Math.min(viewport.width - x, Math.round(rect.width + pad * 2));
+	await page.screenshot({
+		path: path.join(SHOTS, name),
+		fullPage: true,
+		clip: { x, y, width, height: Math.round(rect.height + pad * 2) },
+	});
+}
+
+function readIds() {
+	return JSON.parse(fs.readFileSync(path.join(__dirname, '.auth', 'capture-ids.json'), 'utf8'));
+}
+
+function writeIds(ids) {
+	fs.writeFileSync(path.join(__dirname, '.auth', 'capture-ids.json'), JSON.stringify(ids));
+}
+
+test.describe.configure({ mode: 'serial' });
+
+test.describe('wordpress.org screenshots', () => {
+	test.skip('1' !== process.env.COKAMA_CAPTURE, 'Set COKAMA_CAPTURE=1 to capture screenshots.');
+
+	test.beforeAll(() => {
+		fs.mkdirSync(SHOTS, { recursive: true });
+		for (const id of tableIds()) {
+			wp(['post', 'delete', id, '--force']);
+		}
+		for (const title of PAGES.concat(['E2E timetable', 'E2E Elementor table'])) {
+			const id = pageId(title);
+			if (id) {
+				wp(['post', 'delete', id, '--force']);
+			}
+		}
+		const pages = wp(['post', 'list', '--post_type=page', '--post_status=any', '--format=ids', '--posts_per_page=-1']) || '';
+		for (const id of pages.split(/\s+/).filter(Boolean)) {
+			const title = wp(['post', 'get', id, '--field=post_title']);
+			if (title.indexOf('E2E ') === 0) {
+				wp(['post', 'delete', id, '--force']);
+			}
+		}
+		wp(['transient', 'delete', 'cokama_st_usage_map']);
+		// Capture the screens the way a long-time user sees them: the one-time
+		// "Get Pro" line dismissed.
+		wp(['eval', '$u = get_user_by("login", "cokama_e2e"); if ($u) { update_user_meta($u->ID, "cokama_st_pro_dismissed", 1); } update_user_meta(1, "cokama_st_pro_dismissed", 1);']);
+	});
+
+	test('empty state', async ({ page }) => {
+		await page.goto('/wp-admin/admin.php?page=cokama-spreadsheet-tables&cokama_capture=1');
+		await expect(page.getByText('No tables yet')).toBeVisible();
+		await shot(page, '03-empty-state.png');
+	});
+
+	test('wizard creates the price list', async ({ page }) => {
+		await page.goto('/wp-admin/admin.php?page=cokama-spreadsheet-tables&action=add&cokama_capture=1');
+		await expect(page.locator('.cokama-st-step[data-step="1"]')).toBeVisible();
+		await page.locator('#cokama-st-file').setInputFiles(path.join(FIXTURES, 'styled.xlsx'));
+		await page.locator('#cokama-st-header-rows').selectOption('2');
+		await shot(page, '04-wizard-step-1.png');
+		await page.locator('.cokama-st-next[data-next="2"]').click();
+		await expect(page.locator('.cokama-st-step[data-step="2"]')).toBeVisible();
+		await page.locator('#cokama-st-title').fill('Community hall prices');
+		await shot(page, '05-wizard-step-2.png');
+
+		await page.locator('.cokama-st-next[data-next="3"]').click();
+		await expect(page.locator('.cokama-st-step[data-step="3"]')).toBeVisible();
+		await page.locator('input[name="cokama-st-preset"][value="keep"]').check();
+		await page.locator('input[name="cokama-st-phone"][value="scroll"]').check();
+		await expect(page.locator('#cokama-st-preview-3 table')).toBeVisible();
+		await shot(page, '06-wizard-step-3.png');
+
+		await page.locator('.cokama-st-next[data-next="4"]').click();
+		await expect(page.locator('.cokama-st-step[data-step="4"]')).toBeVisible();
+		const shortcode = (await page.locator('#cokama-st-done-shortcode').textContent()).trim();
+		expect(shortcode).toMatch(/^\[cokama_table id="\d+"\]$/);
+		await shot(page, '07-wizard-step-4.png');
+
+		writeIds({ prices: Number(shortcode.match(/id="(\d+)"/)[1]) });
+	});
+
+	test('fill the list and the pages', async ({ page }) => {
+		const prices = readIds().prices;
+
+		const hours = makeTable({
+			title: 'Opening hours',
+			file: path.join(FIXTURES, 'opening-hours.csv'),
+			settings: {
+				preset: 'striped',
+				phone: 'cards',
+				rows_per_page: 25,
+				sticky_header: true,
+				sticky_first: true,
+				sort: true,
+				search: true,
+				paging: true,
+				show_updated: true,
+			},
+		});
+		const timetable = makeTable({
+			title: 'Class timetable',
+			file: path.join(FIXTURES, 'classes-timetable.xlsx'),
+			settings: {
+				preset: 'bordered',
+				phone: 'scroll',
+				rows_per_page: 25,
+				sticky_header: true,
+				sort: true,
+				search: true,
+				paging: true,
+				show_updated: true,
+			},
+		});
+
+		ensurePage('Community hall prices', '[cokama_table id="' + prices + '"]');
+		ensurePage('Opening hours', '[cokama_table id="' + hours + '"]');
+		ensurePage('Class timetable', '[cokama_table id="' + timetable + '"]');
+		writeIds({ prices, hours, timetable });
+
+		wp(['transient', 'delete', 'cokama_st_usage_map']);
+		await page.goto('/wp-admin/admin.php?page=cokama-spreadsheet-tables&cokama_capture=1');
+		await expect(page.locator('.wp-list-table')).toBeVisible();
+		await expect(page.getByText('Class timetable').first()).toBeVisible();
+		await shot(page, '02-tables-list.png');
+	});
+
+	test('keep the spreadsheet look on the front end', async ({ page }) => {
+		const { prices } = readIds();
+		const url = wp(['eval', 'echo get_permalink(' + pageId('Community hall prices') + ');']);
+		await consent(page);
+		await page.goto(captureUrl(url));
+		await expect(page.locator('#cokama-table-' + prices)).toBeVisible();
+		await cropShot(page, '#cokama-table-' + prices, '01-keep-look-desktop.png');
+	});
+
+	test('striped table on desktop and phone', async ({ page }) => {
+		const { hours } = readIds();
+		const url = wp(['eval', 'echo get_permalink(' + pageId('Opening hours') + ');']);
+		await consent(page);
+		await page.goto(captureUrl(url));
+		await expect(page.locator('#cokama-table-' + hours)).toBeVisible();
+		await cropShot(page, '#cokama-table-' + hours, '08-frontend-striped-desktop.png');
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(captureUrl(url));
+		await expect(page.locator('#cokama-table-' + hours + ' td').first()).toHaveCSS('display', 'block');
+		await cropShot(page, '#cokama-table-' + hours, '09-frontend-phone-cards.png', 16);
+	});
+
+	test('class timetable on desktop and phone', async ({ page }) => {
+		const { timetable } = readIds();
+		const url = wp(['eval', 'echo get_permalink(' + pageId('Class timetable') + ');']);
+		await consent(page);
+		await page.goto(captureUrl(url));
+		await expect(page.locator('#cokama-table-' + timetable)).toBeVisible();
+		await cropShot(page, '#cokama-table-' + timetable, '11-class-timetable-desktop.png');
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(captureUrl(url));
+		await expect(page.locator('#cokama-table-' + timetable)).toBeVisible();
+		await cropShot(page, '#cokama-table-' + timetable, '12-class-timetable-phone.png', 16);
+	});
+
+	test('Elementor widget', async ({ page }) => {
+		const { prices } = readIds();
+		const id = ensurePage('Elementor example', '');
+
+		const data = [
+			{
+				id: 'a1b2c3d4',
+				elType: 'section',
+				settings: [],
+				elements: [
+					{
+						id: 'e5f6a7b8',
+						elType: 'column',
+						settings: { _column_size: 100 },
+						elements: [
+							{
+								id: 'c9d0e1f2',
+								elType: 'widget',
+								widgetType: 'cokama-table',
+								settings: { cokama_st_table_id: prices },
+							},
+						],
+					},
+				],
+			},
+		];
+
+		const php = [
+			'$data = ' + JSON.stringify(JSON.stringify(data)) + ';',
+			'update_post_meta(' + id + ', "_elementor_data", wp_slash($data));',
+			'update_post_meta(' + id + ', "_elementor_edit_mode", "builder");',
+			'update_post_meta(' + id + ', "_elementor_template_type", "wp-page");',
+			'update_post_meta(' + id + ', "_elementor_version", ELEMENTOR_VERSION);',
+			'delete_post_meta(' + id + ', "_elementor_css");',
+		].join(' ');
+		wp(['eval', php]);
+		wp(['elementor', 'flush-css']);
+
+		const url = wp(['eval', 'echo get_permalink(' + id + ');']);
+		await consent(page);
+		await page.goto(captureUrl(url));
+		await expect(page.locator('.elementor-widget-cokama-table')).toBeVisible();
+		await cropShot(page, '.elementor-widget-cokama-table', '10-elementor-frontend.png');
+	});
+
+	test('settings and re-import screens', async ({ page }) => {
+		const { prices } = readIds();
+		await page.goto('/wp-admin/admin.php?page=cokama-spreadsheet-tables-settings&cokama_capture=1');
+		await expect(page.getByRole('heading', { name: 'Table settings' })).toBeVisible();
+		await shot(page, '13-settings.png');
+
+		await page.goto('/wp-admin/admin.php?page=cokama-spreadsheet-tables&action=reimport&table=' + prices + '&cokama_capture=1');
+		await expect(page.getByRole('heading', { name: /Re-import/ })).toBeVisible();
+		await shot(page, '14-reimport.png');
+	});
+});

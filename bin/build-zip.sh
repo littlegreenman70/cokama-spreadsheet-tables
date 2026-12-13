@@ -54,9 +54,22 @@ find "${STAGE}" -name '.git*' -delete
 # The plugin only reads spreadsheets: no writer or chart classes are shipped.
 PHPSPREADSHEET="${STAGE}/vendor-prefixed/phpoffice/phpspreadsheet/src/PhpSpreadsheet"
 rm -rf "${PHPSPREADSHEET}/Writer" "${PHPSPREADSHEET}/Chart"
+
+# Strip development files that some Composer packages ship alongside their code.
 find "${STAGE}/vendor-prefixed" -name '*.md' ! -iname 'LICENSE*' -delete
 find "${STAGE}/vendor-prefixed" -type d -name '.*' -exec rm -rf {} +
 find "${STAGE}/vendor-prefixed" -name '.*' -type f -delete
+find "${STAGE}/vendor-prefixed" -name 'phpunit.xml*' -delete
+find "${STAGE}/vendor-prefixed" -type d -name '.github' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -type d -name 'tests' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -type d -name 'test' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -type d -name 'PHPUnit' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -type d -name 'docs' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -type d -name 'examples' -exec rm -rf {} +
+find "${STAGE}/vendor-prefixed" -name '*.dist' -delete
+find "${STAGE}/vendor-prefixed" -name '.php-cs-fixer*' -delete
+find "${STAGE}/vendor-prefixed" -name 'phpstan*' -delete
+find "${STAGE}/vendor-prefixed" -name 'psalm*' -delete
 
 rm -f "${OUT}"
 ( cd "${TMP}" && zip -qr "${OUT}" "${SLUG}" )
