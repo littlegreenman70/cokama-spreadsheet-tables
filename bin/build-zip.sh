@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+#
+# Build the wordpress.org zip for Cokama Spreadsheet Tables.
+#
+# Usage: bin/build-zip.sh
+# Output: ~/Downloads/cokama-spreadsheet-tables.zip
+#
+# The zip contains only runtime files: the main plugin file, src, assets,
+# block and the prefixed vendor folder. Development files, tests, node_modules
+# and the unprefixed Composer vendor folder are left out.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SLUG="cokama-spreadsheet-tables"
+OUT="${HOME}/Downloads/${SLUG}.zip"
+TMP="$(mktemp -d)"
+trap 'rm -rf "${TMP}"' EXIT
+
+cd "${ROOT}"
+
+if [[ ! -f vendor-prefixed/autoload.php ]]; then
+	echo "vendor-prefixed/autoload.php is missing. Run composer install first." >&2
+	exit 1
+fi
+
+STAGE="${TMP}/${SLUG}"
+mkdir -p "${STAGE}"
+
+FILES=(
+	"${SLUG}.php"
+	uninstall.php
+	readme.txt
+	LICENSE
+	assets
+	block
+	src
+	vendor-prefixed
+)
+
+for item in "${FILES[@]}"; do
+	if [[ ! -e "${item}" ]]; then
+		echo "Missing required file: ${item}" >&2
+		exit 1
+	fi
+	cp -R "${item}" "${STAGE}/"
+done
+
+# No development leftovers, no editor metadata.
+find "${STAGE}" -name '.DS_Store' -delete
+find "${STAGE}" -name '*.map' -delete
+find "${STAGE}" -name '.git*' -delete
+
+rm -f "${OUT}"
+( cd "${TMP}" && zip -qr "${OUT}" "${SLUG}" )
+
+SIZE="$(du -h "${OUT}" | cut -f1)"
+BYTES="$(stat -f%z "${OUT}")"
+SHA="$(shasum -a 256 "${OUT}" | awk '{print $1}')"
+
+echo "Built ${OUT}"
+echo "Size: ${SIZE} (${BYTES} bytes)"
+echo "SHA-256: ${SHA}"
