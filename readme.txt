@@ -1,5 +1,5 @@
 === Cokama Spreadsheet Tables ===
-Contributors: littlegreenman70
+Contributors: littlegreenman
 Tags: table, spreadsheet, csv, excel, responsive
 Requires at least: 6.5
 Tested up to: 7.2
@@ -51,7 +51,7 @@ Yes. Add the **Cokama Table** block, then choose a table in the sidebar. Each bl
 
 = Does it work with Elementor? =
 
-Yes. The **Cokama Table** widget appears in the Cokama category. It displays a table you created in the plugin screens; styling controls stay in Pro.
+Yes. The **Cokama Table** widget appears in the Cokama category. It shows a table you created in the plugin screens, and the table keeps the style you chose for it.
 
 = What happens on a phone? =
 
@@ -67,16 +67,18 @@ Only if you use **Import once from a web address** and click Import. See Externa
 
 == Screenshots ==
 
-1. The Tables list, with the shortcode and a Copy button.
-2. The empty state on a fresh install.
-3. Step 1: upload a spreadsheet or import once from a web address.
-4. Step 2: check the column names, types and order.
-5. Step 3: choose a preset and how the table behaves.
-6. Step 4: copy the shortcode.
-7. A table on a desktop page with the Striped preset.
-8. The same table on a phone, shown as cards.
-9. The Cokama Table widget in Elementor.
-10. A class timetable imported straight from a spreadsheet.
+1. A spreadsheet on a page, keeping its own colours, borders and merged title.
+2. The Tables list, with the shortcode and a Copy button.
+3. The empty state on a fresh install.
+4. Step 1: upload a spreadsheet or import once from a web address.
+5. Step 2: check the column names, types and order.
+6. Step 3: choose a preset and how the table behaves.
+7. Step 4: copy the shortcode.
+8. A table on a desktop page with the Striped preset.
+9. The same table on a phone, shown as cards.
+10. The Cokama Table widget in Elementor.
+11. A class timetable on a desktop page.
+12. The same timetable on a phone.
 
 == Changelog ==
 
