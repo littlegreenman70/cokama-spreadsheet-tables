@@ -69,10 +69,11 @@
     }
   },
   "scripts": {
-    "prefix-namespaces": [
-      "@php vendor/bin/strauss",
-      "@php bin/copy-core-assets.php vendor-prefixed"
-    ],
+		"prefix-namespaces": [
+			"@php vendor/bin/strauss",
+			"@php bin/fix-prefixed-types.php vendor-prefixed",
+			"@php bin/copy-core-assets.php vendor-prefixed"
+		],
     "post-install-cmd": [
       "@prefix-namespaces"
     ],

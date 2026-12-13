@@ -139,3 +139,59 @@ add_action( 'cokama_st_elementor_controls', function ( $widget ) {
 	// $widget->start_controls_section( ... );
 } );
 ```
+
+## PHP API
+
+Stable for the 1.x line. Add-ons should use `Cokama\SpreadsheetTables\Api` and
+nothing else; if a method is missing, ask for it here rather than reaching into
+another class.
+
+```php
+use Cokama\SpreadsheetTables\Api;
+
+Api::version();                          // plugin version string
+Api::capability();                       // capability needed to manage tables
+Api::can_manage();                       // current user check
+Api::importer();                         // object with read_file(), read_url(), column_settings()
+Api::table( $id );                       // id, title, status, updated, table, settings, or null
+Api::settings( $id );                    // cleaned settings, defaults when missing
+Api::sanitise_settings( $settings );     // same cleaning the admin screens use
+Api::save( $id, $title, $table, $settings ); // create (id 0) or update; returns the id
+Api::delete( $id );                      // force delete, rows included
+Api::posts( $args );                     // WP_Post list for a picker
+Api::blank( $rows, $columns );           // an empty table to fill in
+Api::from_array( $data );                // a table from a stored payload
+Api::columns( $table );                  // column settings with guessed types
+Api::render( $id, $overrides );          // the same markup the shortcode prints
+Api::csv( $table, $settings, $only );    // CSV bytes, formula-injection guarded
+Api::xlsx( $table, $settings, $only );   // XLSX bytes
+Api::export_columns( $table, $settings );
+Api::export_rows( $table, $settings, $only );
+```
+
+`$only` is a list of data-row positions (0 is the first row under the header),
+or an empty array for every row. `$table` is the object returned in
+`Api::table()['table']`; add-ons pass it around and do not construct it.
+
+## Browser API
+
+`assets/js/cokama-table.js` publishes `window.CokamaST` for add-ons that change
+cells or add filters.
+
+```js
+var root = document.getElementById( 'cokama-table-123' );
+
+// Only show rows that pass this test. It is combined with the built-in search.
+CokamaST.addRowFilter( root, function ( row ) {
+	return row.cells[ 2 ].text.indexOf( 'apple' ) !== -1;
+} );
+
+// Re-read the cells and repaint. Call this after changing cell text.
+CokamaST.refresh( root );
+
+// Data-row positions (0-based) that currently pass search and every filter.
+var indexes = CokamaST.filtered( root );
+```
+
+Every render dispatches `cokama-st:rendered` on the wrapper with
+`detail = { matches, page, pages, shown }`.

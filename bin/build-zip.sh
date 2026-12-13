@@ -51,12 +51,23 @@ find "${STAGE}" -name '.DS_Store' -delete
 find "${STAGE}" -name '*.map' -delete
 find "${STAGE}" -name '.git*' -delete
 
-# The plugin only reads spreadsheets: no writer or chart classes are shipped.
+# The plugin reads spreadsheets, and the public API writes plain XLSX files for
+# add-ons, so only the XLSX writer is shipped. Charts, other writers and their
+# samples are left out.
 PHPSPREADSHEET="${STAGE}/vendor-prefixed/phpoffice/phpspreadsheet/src/PhpSpreadsheet"
+KEEP="${TMP}/keep-writer"
+mkdir -p "${KEEP}"
+cp -R "${PHPSPREADSHEET}/Writer/Xlsx" "${KEEP}/"
+cp "${PHPSPREADSHEET}/Writer/Xlsx.php" "${PHPSPREADSHEET}/Writer/BaseWriter.php" \
+	"${PHPSPREADSHEET}/Writer/IWriter.php" "${PHPSPREADSHEET}/Writer/Exception.php" \
+	"${PHPSPREADSHEET}/Writer/ZipStream0.php" "${PHPSPREADSHEET}/Writer/ZipStream2.php" \
+	"${PHPSPREADSHEET}/Writer/ZipStream3.php" "${KEEP}/"
 rm -rf "${PHPSPREADSHEET}/Writer" "${PHPSPREADSHEET}/Chart"
+mkdir -p "${PHPSPREADSHEET}/Writer"
+cp -R "${KEEP}/." "${PHPSPREADSHEET}/Writer/"
 
 # Strip development files that some Composer packages ship alongside their code.
-find "${STAGE}/vendor-prefixed" -name '*.md' ! -iname 'LICENSE*' -delete
+find "${STAGE}/vendor-prefixed" -name '*.md' ! -iname '*license*' -delete
 find "${STAGE}/vendor-prefixed" -type d -name '.*' -exec rm -rf {} +
 find "${STAGE}/vendor-prefixed" -name '.*' -type f -delete
 find "${STAGE}/vendor-prefixed" -name 'phpunit.xml*' -delete

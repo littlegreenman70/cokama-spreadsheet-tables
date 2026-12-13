@@ -9,6 +9,38 @@
 
 	var strings = window.cokamaStTable || {};
 
+	/**
+	 * Documented extension surface for add-ons.
+	 *
+	 * Add-ons register row filters and ask for a refresh after changing cells.
+	 * Kept in one object so nothing else has to be global.
+	 */
+	var api = window.CokamaST = window.CokamaST || {};
+	api.filters = api.filters || [];
+
+	api.addRowFilter = function (root, filter) {
+		if (root && typeof filter === 'function') {
+			api.filters.push({ root: root, fn: filter });
+		}
+	};
+
+	api.refresh = function (root) {
+		if (root && root.cokamaStTable) {
+			root.cokamaStTable.collect();
+			root.cokamaStTable.render();
+		}
+	};
+
+	api.filtered = function (root) {
+		var table = root && root.cokamaStTable;
+		if (!table || !table.filtered) {
+			return [];
+		}
+		return table.filtered.map(function (row) {
+			return parseInt(row.element.getAttribute('data-original-index'), 10);
+		});
+	};
+
 	function text(value, fallback) {
 		return typeof value === 'string' && value ? value : fallback;
 	}
@@ -52,6 +84,9 @@
 		this.sortKey = '';
 		this.direction = 1;
 		this.timer = null;
+		this.filtered = [];
+
+		this.root.cokamaStTable = this;
 
 		this.collect();
 		this.buildTools();
@@ -244,7 +279,17 @@
 			});
 		}
 
+		each(api.filters, function (entry) {
+			if (entry.root !== self.root) {
+				return;
+			}
+			visible = visible.filter(function (row) {
+				return entry.fn(row, self) !== false;
+			});
+		});
+
 		visible = this.sortRows(visible);
+		this.filtered = visible;
 		this.matches = visible.length;
 
 		if (this.paging && !this.remote) {
@@ -286,6 +331,17 @@
 		this.updateAria();
 		this.updatePager();
 		this.showEmptyRow(visible.length === 0);
+
+		if (typeof window.CustomEvent === 'function') {
+			this.root.dispatchEvent(new CustomEvent('cokama-st:rendered', {
+				detail: {
+					matches: this.matches,
+					page: this.page,
+					pages: this.pages,
+					shown: visible.length
+				}
+			}));
+		}
 	};
 
 	Table.prototype.restore = function () {

@@ -13,11 +13,11 @@
 - Elementor display widget, Cokama category, per-page overrides, Pro style-control hook.
 - Settings page, privacy disclosure, conditional uninstall.
 - Hooks documented in `docs/hooks.md`.
-- PHPUnit: 7 unit, 18 integration. WPCS, PHP 7.4 compat, PHPStan level 6, suppression audit.
+- PHPUnit: 10 unit, 19 integration, including the public `Api` round trip (save, read, CSV, rows, delete) and XLSX output read back with PhpSpreadsheet. WPCS, PHP 7.4 compat, PHPStan level 6, suppression audit.
 - Playwright: 10 tests on `www.cokama.new` (WordPress 7.2), including Elementor, phone cards, numeric sorting, broken file, URL refusal and re-import append. The same suite passes against the unzipped release zip.
 - Screenshots retaken for wordpress.org (prompt 03): twelve images in readme order covering the sheet's own look, real table names, admin screens without other plugins' notices, cropped front-end shots and 390 px phone cards, plus `contact-sheet.png`. `.wordpress-org/` holds `screenshot-1.png` to `screenshot-12.png`.
 - Plugin Check: 0 errors, 0 warnings on the unzipped release zip.
-- Release zip rebuilt after stripping vendor development files: 2,521,839 bytes, SHA-256 `5bf2b103a5ecec54886e62f337408db575afb3c5ea28fbbcf3765268fd8798b5`.
+- Release zip rebuilt after stripping vendor development files: 2,593,498 bytes, SHA-256 `6b1799ed6f0f9a3956037514bf4d4dff37733c93367aa8203f0230dc7e6f70c6`.
 - GitHub CI green: WPCS, PHP 7.4 compat, PHPStan, and PHPUnit on PHP 7.4, 8.0, 8.1, 8.2, 8.3 and 8.4.
 
 ## Next

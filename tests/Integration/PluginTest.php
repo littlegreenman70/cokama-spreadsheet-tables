@@ -8,6 +8,7 @@
 namespace Cokama\SpreadsheetTables\Tests\Integration;
 
 use Cokama\SpreadsheetTables\Admin\Admin;
+use Cokama\SpreadsheetTables\Api;
 use Cokama\SpreadsheetTables\Frontend\Block;
 use Cokama\SpreadsheetTables\Frontend\Renderer;
 use Cokama\SpreadsheetTables\Frontend\Rest;
@@ -319,6 +320,35 @@ final class PluginTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The public API saves, reads, exports and deletes a table.
+	 *
+	 * @return void
+	 */
+	public function test_api_round_trip() {
+		$importer = new Importer();
+		$table    = $importer->read_file( dirname( __DIR__ ) . '/fixtures/sortable.csv', 'sortable.csv' );
+		$settings = array(
+			'columns'     => $importer->column_settings( $table ),
+			'header_rows' => 1,
+		);
+
+		$id = Api::save( 0, 'API export', $table, $settings );
+		$this->assertGreaterThan( 0, $id );
+
+		$record = Api::table( $id );
+		$this->assertSame( 'API export', $record['title'] );
+
+		$csv = Api::csv( $record['table'], $record['settings'] );
+		$this->assertStringContainsString( 'Alpha widget', $csv );
+
+		$rows = Api::export_rows( $record['table'], $record['settings'], array( 0 ) );
+		$this->assertSame( 'Alpha widget', $rows[0][0] );
+
+		Api::delete( $id );
+		$this->assertNull( Api::table( $id ) );
+	}
+
+	/**
 	 * Call a handler and return the exception WordPress died with.
 	 *
 	 * @param Admin $admin Handler.
@@ -341,8 +371,7 @@ final class PluginTest extends WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	private function run_uninstall() {
-		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	private function run_uninstall() {		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 			define( 'WP_UNINSTALL_PLUGIN', 'cokama-spreadsheet-tables/cokama-spreadsheet-tables.php' );
 		}
 
