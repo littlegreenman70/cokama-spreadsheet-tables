@@ -51,6 +51,9 @@
 			"namespace_prefix": "Cokama\\SpreadsheetTables\\Vendor\\",
 			"classmap_prefix": "Cokama_SpreadsheetTables_Vendor_",
 			"constant_prefix": "COKAMA_ST_",
+			"exclude_constants": {
+				"constants": [ "MB_CASE_LOWER", "MB_CASE_TITLE", "MB_CASE_UPPER", "PHP_EOL" ]
+			},
 			"packages": [
 				"cokama/import-core",
 				"cokama/tools-core",
