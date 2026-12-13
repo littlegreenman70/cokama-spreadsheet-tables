@@ -19,7 +19,7 @@ No licence code, no Freemius, no trial and no locked features were added or chan
 - Playwright: 7 tests pass, 8 capture-only tests skipped by design.
 - Plugin Check on the unzipped zip: 0 errors, 0 warnings.
 - `bin/check-suppressions.sh`: 0.
-- Zip: `~/Downloads/cokama-spreadsheet-tables.zip`, 2,594,100 bytes, SHA-256 `572e45f274573336826a40367803a6c624dfb63471649bfc13b6d6e35ef9c442`.
+- Zip: `~/Downloads/cokama-spreadsheet-tables.zip`, 2,594,100 bytes, SHA-256 `86884a2445e89396c7f05639e8e5308291712b4d47b5c5f2795c6e4b75d0821b`.
 
 ## Done gate
 
@@ -35,6 +35,6 @@ No licence code, no Freemius, no trial and no locked features were added or chan
 | Plugin Check 0/0 | PASS | 0 errors, 0 warnings on the unzipped zip |
 | check-suppressions = 0 | PASS | `bin/check-suppressions.sh`: 0 |
 | Readme reviewer-eye read | PASS | Charts removed; Pro mentioned once |
-| Zip built, unzipped, verified, size, SHA | PASS | 2,594,100 bytes, SHA-256 `572e45f274573336826a40367803a6c624dfb63471649bfc13b6d6e35ef9c442` |
+| Zip built, unzipped, verified, size, SHA | PASS | 2,594,100 bytes, SHA-256 `86884a2445e89396c7f05639e8e5308291712b4d47b5c5f2795c6e4b75d0821b` |
 | Screenshots taken and looked at | PASS | Existing clean set, checked against `contact-sheet.png` |
 | PR opened | PASS | Existing PR, checks re-run after this commit |
