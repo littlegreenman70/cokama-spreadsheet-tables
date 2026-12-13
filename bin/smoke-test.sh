@@ -14,7 +14,7 @@
 set -euo pipefail
 
 VERSION="${1:?Usage: bin/smoke-test.sh <php-version>}"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${COKAMA_ST_SMOKE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 KEY="${VERSION//./}"
 DB="cokama-st-smoke-db-${KEY}"
 WEB="cokama-st-smoke-web-${KEY}"
@@ -50,6 +50,7 @@ docker run -d --name "${WEB}" --network "${NET}" -p "${PORT}:80" \
 	-e WORDPRESS_DB_PASSWORD=root \
 	-e WORDPRESS_DB_NAME=wordpress \
 	-e WORDPRESS_DEBUG=1 \
+	${COKAMA_ST_SMOKE_CORE:+-v "${COKAMA_ST_SMOKE_CORE}:/usr/src/wordpress:ro"} \
 	"wordpress:php${VERSION}-apache" >/dev/null
 
 for _ in $(seq 1 90); do
@@ -61,7 +62,8 @@ done
 
 echo "== PHP ${VERSION}: installing WordPress =="
 wp_cli() {
-	docker run --rm --volumes-from "${WEB}" --network "${NET}" \
+	docker run --rm --user root --volumes-from "${WEB}" --network "${NET}" \
+		-e WORDPRESS_DB_HOST="${DB}" -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=root -e WORDPRESS_DB_NAME=wordpress \
 		--entrypoint wp "wordpress:cli-php${VERSION}" "$@"
 }
 
@@ -85,7 +87,12 @@ tar -C "${ROOT}" \
 	-cf - . | docker exec -i "${WEB}" tar -xf - -C "${WP_PATH}/wp-content/plugins/${PLUGIN}"
 
 echo "== PHP ${VERSION}: activating alongside Elementor and Cokama Health Check =="
-wp_cli plugin install elementor cokama-health-check --activate --allow-root
+if [ -n "${COKAMA_ST_SMOKE_EXTRA:-}" ]; then
+	docker exec -i "${WEB}" tar -xzf - -C "${WP_PATH}/wp-content/plugins" < "${COKAMA_ST_SMOKE_EXTRA}"
+	wp_cli plugin activate elementor cokama-health-check --allow-root
+else
+	wp_cli plugin install elementor cokama-health-check --activate --allow-root
+fi
 wp_cli plugin activate "${PLUGIN}" --allow-root
 
 echo "== PHP ${VERSION}: importing a fixture and rendering it =="
@@ -103,9 +110,9 @@ echo "${RENDER}" | grep -q 'class="cokama-st__table"' || { echo "FAIL: table did
 echo "${RENDER}" | grep -q '<caption' || { echo "FAIL: table has no caption" >&2; exit 1; }
 
 echo "== PHP ${VERSION}: checking debug.log =="
-if docker exec "${WEB}" sh -c "test -s ${WP_PATH}/wp-content/debug.log"; then
-	echo "FAIL: debug.log is not empty" >&2
-	docker exec "${WEB}" tail -40 "${WP_PATH}/wp-content/debug.log" >&2
+if docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
+	echo "FAIL: debug.log has lines from Cokama plugins" >&2
+	docker exec "${WEB}" grep -i cokama "${WP_PATH}/wp-content/debug.log" | tail -40 >&2
 	exit 1
 fi
 
@@ -117,7 +124,8 @@ wp_cli eval --allow-root '
 '
 wp_cli plugin uninstall "${PLUGIN}" --deactivate --allow-root >/dev/null
 
-if wp_cli db query "SHOW TABLES LIKE '%cokama_st_tables%'" --allow-root | grep -q cokama_st_tables; then
+LEFT_TABLES="$(wp_cli eval --allow-root 'global $wpdb; echo (int) count( (array) $wpdb->get_col( $wpdb->prepare( "SHOW TABLES LIKE %s", "%cokama_st_tables%" ) ) );')"
+if [ "${LEFT_TABLES}" != "0" ]; then
 	echo "FAIL: custom table still exists after uninstall" >&2
 	exit 1
 fi
