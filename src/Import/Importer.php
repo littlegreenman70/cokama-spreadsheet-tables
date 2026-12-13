@@ -339,14 +339,20 @@ final class Importer {
 	 */
 	public function column_settings( TableData $table ) {
 		$guesses = ( new TypeGuesser() )->guess_table( $table );
+		$labels  = $this->header_labels( $table );
 		$columns = array();
-		foreach ( $table->columns() as $column ) {
+		foreach ( $table->columns() as $index => $column ) {
 			$key   = (string) $column['key'];
 			$guess = isset( $guesses[ $key ]['type'] ) ? (string) $guesses[ $key ]['type'] : ColumnTypes::TEXT;
 
+			$label = (string) $column['label'];
+			if ( isset( $labels[ $index ] ) && '' !== $labels[ $index ] ) {
+				$label = $labels[ $index ];
+			}
+
 			$columns[] = array(
 				'key'    => $key,
-				'label'  => (string) $column['label'],
+				'label'  => $label,
 				'type'   => ColumnTypes::normalise( $guess ),
 				'hidden' => false,
 				'width'  => isset( $column['width'] ) ? $column['width'] : null,
@@ -354,6 +360,34 @@ final class Importer {
 		}
 
 		return $columns;
+	}
+
+	/**
+	 * Column labels from the last header row.
+	 *
+	 * A sheet with a merged title above the headings has two header rows, and
+	 * the headings are on the second one. The engine names columns from the
+	 * first row, so read the last header row for the labels instead.
+	 *
+	 * @param TableData $table Table.
+	 * @return array<int,string>
+	 */
+	private function header_labels( TableData $table ) {
+		$header_rows = (int) $table->header_rows();
+		if ( $header_rows < 2 ) {
+			return array();
+		}
+
+		$rows = $table->rows();
+		$row  = isset( $rows[ $header_rows - 1 ] ) && is_array( $rows[ $header_rows - 1 ] ) ? $rows[ $header_rows - 1 ] : array();
+
+		$labels = array();
+		foreach ( $row as $cell ) {
+			$text     = isset( $cell['f'] ) ? (string) $cell['f'] : '';
+			$labels[] = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+		}
+
+		return $labels;
 	}
 
 	/**

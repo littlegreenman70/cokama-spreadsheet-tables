@@ -726,6 +726,9 @@
 			if (name) {
 				name.textContent = file.name;
 			}
+			if (drop) {
+				drop.classList.add('has-file');
+			}
 		};
 
 		if (input) {

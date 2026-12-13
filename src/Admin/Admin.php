@@ -365,12 +365,11 @@ final class Admin {
 		echo '<span><strong>' . esc_html__( 'Import once from a web address', 'cokama-spreadsheet-tables' ) . '</strong><br /><span class="cokama-st-muted">' . esc_html__( 'An https link to a CSV, XLSX or JSON file, including a Google Sheet published to the web.', 'cokama-spreadsheet-tables' ) . '</span></span></label>';
 		echo '</div>';
 
-		echo '<div class="cokama-st-drop" id="cokama-st-drop">';
-		echo '<label class="screen-reader-text" for="cokama-st-file">' . esc_html__( 'Choose a spreadsheet', 'cokama-spreadsheet-tables' ) . '</label>';
+		echo '<label class="cokama-st-drop" id="cokama-st-drop">';
 		echo '<input type="file" id="cokama-st-file" accept=".xlsx,.xls,.ods,.csv,.json" class="cokama-st-drop__input" />';
-		echo '<p class="cokama-st-drop__hint">' . esc_html__( 'Drop a file here or choose one. Up to 10 MB.', 'cokama-spreadsheet-tables' ) . '</p>';
-		echo '<p class="cokama-st-drop__name" aria-live="polite"></p>';
-		echo '</div>';
+		echo '<span class="cokama-st-drop__hint">' . esc_html__( 'Drop a file here or choose one. Up to 10 MB.', 'cokama-spreadsheet-tables' ) . '</span>';
+		echo '<span class="cokama-st-drop__name" aria-live="polite"></span>';
+		echo '</label>';
 
 		echo '<div class="cokama-st-url" hidden>';
 		echo '<label for="cokama-st-url">' . esc_html__( 'Web address', 'cokama-spreadsheet-tables' ) . '</label>';
@@ -397,6 +396,8 @@ final class Admin {
 		echo '<p><label for="cokama-st-header-rows">' . esc_html__( 'Header', 'cokama-spreadsheet-tables' ) . '</label> ';
 		echo '<select id="cokama-st-header-rows">';
 		echo '<option value="1">' . esc_html__( 'First row is the header', 'cokama-spreadsheet-tables' ) . '</option>';
+		echo '<option value="2">' . esc_html__( 'First two rows are the header', 'cokama-spreadsheet-tables' ) . '</option>';
+		echo '<option value="3">' . esc_html__( 'First three rows are the header', 'cokama-spreadsheet-tables' ) . '</option>';
 		echo '<option value="0">' . esc_html__( 'No header row', 'cokama-spreadsheet-tables' ) . '</option>';
 		echo '</select></p>';
 		echo '</div>';
