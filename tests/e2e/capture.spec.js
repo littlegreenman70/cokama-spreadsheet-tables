@@ -75,7 +75,10 @@ async function consent(page) {
 }
 
 const FORBIDDEN = [
-	'[class*="cmplz"]',
+	'#cmplz-cookiebanner-container',
+	'#cmplz-manage-consent',
+	'.cmplz-cookiebanner',
+	'.cmplz-manage-consent',
 	'.e-notice',
 	'#e-admin-top-bar .e-admin-top-bar__notice',
 	'.notice:not(.cokama-notice)',
@@ -109,8 +112,75 @@ async function assertClean(page) {
 	if (visible.length) {
 		throw new Error('A notice or cookie box is visible, refusing to screenshot: ' + visible.join(' | '));
 	}
-}
 
+	const foreign = await page.evaluate(() => {
+		const isVisible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+		};
+		const overlaps = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+		const roots = Array.from(document.querySelectorAll('.cokama-st'));
+		const overlays = [];
+		Array.prototype.forEach.call(document.querySelectorAll('body *'), (node) => {
+			const style = window.getComputedStyle(node);
+			if (style.position !== 'fixed' && style.position !== 'sticky') {
+				return;
+			}
+			if (node.closest('#wpadminbar, #adminmenuwrap, #adminmenuback, #adminmenu, #wpfooter, header, nav, .site-header, .cokama-st, .cokama-st-wrap, #elementor-panel')) {
+				return;
+			}
+			if (!isVisible(node)) {
+				return;
+			}
+			const box = node.getBoundingClientRect();
+			if (box.width * box.height < 2500) {
+				return;
+			}
+			if (roots.length && !roots.some((root) => overlaps(box, root.getBoundingClientRect()))) {
+				return;
+			}
+			overlays.push(node.tagName + '#' + node.id + '.' + node.className);
+		});
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let textNode;
+		while ((textNode = walker.nextNode())) {
+			const text = (textNode.nodeValue || '').trim();
+			const parent = textNode.parentElement;
+			if (!text || !parent || !isVisible(parent) || parent.closest('.cokama-st, .cokama-st-wrap, #wpadminbar, #adminmenu, #adminmenuwrap, #elementor-panel')) {
+				continue;
+			}
+			if (!/\b(accept|cookie)\b/i.test(text)) {
+				continue;
+			}
+			const box = parent.getBoundingClientRect();
+			let fixed = false;
+			let cursor = parent;
+			while (cursor && cursor !== document.body) {
+				const style = window.getComputedStyle(cursor);
+				if (style.position === 'fixed' || style.position === 'sticky') {
+					fixed = true;
+					break;
+				}
+				cursor = cursor.parentElement;
+			}
+			const inPluginArea = roots.some((root) => overlaps(box, root.getBoundingClientRect()));
+			if (roots.length && !fixed && !inPluginArea) {
+				continue;
+			}
+			badText.push(text.slice(0, 140));
+		}
+		return { overlays, badText };
+	});
+
+	if (foreign.overlays.length) {
+		throw new Error('A fixed or sticky element overlaps the plugin: ' + foreign.overlays.join(' | '));
+	}
+	if (foreign.badText.length) {
+		throw new Error('Cookie or accept text outside the plugin: ' + foreign.badText.join(' | '));
+	}
+}
 
 async function assertNoUnwantedContent(page) {
 	const problems = await page.evaluate(() => {

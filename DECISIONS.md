@@ -56,3 +56,5 @@
 - 2026-12-14: Strauss leaves a global HTMLPurifier copy and Composer loader global classes behind; the build cleans both and fails if any class under `vendor-prefixed/` is not prefixed.
 - 2026-12-14: Theme gallery screenshots come from real front-end pages with CSS and JS, not a bare HTML harness, so visitor controls and layout match the plugin.
 - 2026-12-14: Free table assets register on `init` instead of only `wp_enqueue_scripts` and `enqueue_block_editor_assets`, so Pro's dependency is always registered before any enqueue point and the debug log stays clean.
+- 2026-12-14: wordpress.org assets use the Cokama footer green `#2D6A4F` (computed footer background `rgb(45, 106, 79)` on local www.cokama.new), white `#FFFFFF` name and mint `#E6F2EC` tagline. The banner name measures 75.6 px on the 1544 banner, and contrast is 6.39:1 for the name and 5.56:1 for the tagline.
+- 2026-12-14: Capture overlay guard fails on any fixed or sticky element outside the plugin root that overlaps the table, or on "Accept"/"cookie" text outside the plugin. Theme shots were retaken and the contact sheets rebuilt.

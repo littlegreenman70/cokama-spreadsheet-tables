@@ -27,7 +27,7 @@ What you get:
 * Stored in its own database table, so a large sheet does not slow down your posts table.
 * Re-import a newer file and either replace the rows or append them. Column names, types and style are kept.
 
-Free and Pro: this plugin is complete on its own. A Pro add-on adds cell editing, exports, filters and live data, and plugs into the hooks this plugin already provides. See https://cokama.com/tools/cokama-spreadsheet-tables/
+This plugin is complete on its own. Pro adds cell editing, exports, filters and live data through the hooks this plugin provides. See https://cokama.com/tools/cokama-spreadsheet-tables/
 
 == Installation ==
 

@@ -48,3 +48,9 @@
 - Done: unprefixed HTMLPurifier copy removed, Composer loader prefixed, build check rejects any class outside `Cokama\SpreadsheetTables\Vendor` under `vendor-prefixed/`.
 - Done: smoke script fixes, theme-contact-sheet rebuilt, zip rebuilt.
 - Done: table asset handles are registered on `init` so Pro can depend on them without a WordPress 6.9 enqueue notice on REST or admin requests.
+
+## Prompt 08
+
+- Done: capture guard rejects any outside fixed/sticky overlay or cookie text; Tables theme shots and contact sheets retaken clean.
+- Done: `.wordpress-org/` banners, icons and SVG built by `bin/build-assets.sh` with size, type and contrast assertions; labelled assets contact sheet built.
+- Done: readme review, wordpress.org slug/name check, zip rebuilt and verified. PR CI green. Docker smoke remains the cloud step.
