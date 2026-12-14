@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# PHP code passed to wp eval is intentionally single-quoted.
+# shellcheck disable=SC2016
 #
 # Docker smoke test for Cokama Spreadsheet Tables.
 #
