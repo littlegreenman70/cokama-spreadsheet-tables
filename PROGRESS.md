@@ -39,4 +39,5 @@
 - Done: Tables now uses the shared six-theme engine (`Cokama\Import\Theme\Theme`) with an accent colour, a per-placement `theme` override in shortcode, block and Elementor, live preview tokens, AA contrast against the theme background, and a borders setting.
 - Done: legacy `bordered` and `dark` presets migrate once; tests cover the themes and the migration.
 - Done: theme contact sheet in `docs/screenshots/theme-contact-sheet.png`; wizard step 3 screenshot retaken.
+- Done: `.wordpress-org/theme-contact-sheet.png` rebuilt with the seven gallery labels; CI apt step no longer depends on the Microsoft index.
 - Next: rebuild the zip and run Plugin Check.
