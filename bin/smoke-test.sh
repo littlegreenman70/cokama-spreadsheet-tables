@@ -37,9 +37,12 @@ docker run -d --name "${DB}" --network "${NET}" \
 	-e MYSQL_DATABASE=wordpress \
 	mysql:8.0 >/dev/null
 
-for _ in $(seq 1 60); do
-	if docker exec "${DB}" mysqladmin ping --silent >/dev/null 2>&1; then
-		break
+MYSQL_WAIT=0
+until docker exec "${DB}" mysql -uroot -proot -h127.0.0.1 -e 'SELECT 1' >/dev/null 2>&1; do
+	MYSQL_WAIT=$((MYSQL_WAIT + 2))
+	if [ "${MYSQL_WAIT}" -ge 120 ]; then
+		echo "FAIL: MySQL did not accept queries within 120 seconds" >&2
+		exit 1
 	fi
 	sleep 2
 done
@@ -89,7 +92,7 @@ tar -C "${ROOT}" \
 echo "== PHP ${VERSION}: activating alongside Elementor and Cokama Health Check =="
 if [ -n "${COKAMA_ST_SMOKE_EXTRA:-}" ]; then
 	docker exec -i "${WEB}" tar -xzf - -C "${WP_PATH}/wp-content/plugins" < "${COKAMA_ST_SMOKE_EXTRA}"
-	wp_cli plugin activate elementor cokama-health-check --allow-root
+	wp_cli plugin activate --all --allow-root
 else
 	wp_cli plugin install elementor cokama-health-check --activate --allow-root
 fi
@@ -106,8 +109,8 @@ wp_cli eval --allow-root '
 ' >/dev/null
 
 RENDER="$(wp_cli eval --allow-root 'echo do_shortcode("[cokama_table id=\"" . (int) get_option("cokama_st_smoke_id") . "\"]");')"
-echo "${RENDER}" | grep -q 'class="cokama-st__table"' || { echo "FAIL: table did not render" >&2; exit 1; }
-echo "${RENDER}" | grep -q '<caption' || { echo "FAIL: table has no caption" >&2; exit 1; }
+grep -q 'class="cokama-st__table"' <<<"${RENDER}" || { echo "FAIL: table did not render" >&2; exit 1; }
+grep -q '<caption' <<<"${RENDER}" || { echo "FAIL: table has no caption" >&2; exit 1; }
 
 echo "== PHP ${VERSION}: checking debug.log =="
 if docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
