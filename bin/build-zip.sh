@@ -82,6 +82,8 @@ find "${STAGE}/vendor-prefixed" -name '.php-cs-fixer*' -delete
 find "${STAGE}/vendor-prefixed" -name 'phpstan*' -delete
 find "${STAGE}/vendor-prefixed" -name 'psalm*' -delete
 
+php "${ROOT}/bin/check-prefixed-namespace.php" "${STAGE}/vendor-prefixed" 'Cokama\SpreadsheetTables\Vendor' 'Cokama_SpreadsheetTables_Vendor_' >&2
+
 rm -f "${OUT}"
 # Stamp every entry so two builds of the same tree produce the same SHA.
 find "${TMP}" -exec touch -t 202001010000 {} +

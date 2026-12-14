@@ -14,10 +14,14 @@
 	--cst-muted: #50575e;
 	--cst-surface: transparent;
 	--cst-radius: 4px;
+	--cst-space: 0;
 	--cst-shadow: none;
 	--cst-border-width: 1px;
-	margin: 1.25em 0;
+	background: var(--cst-surface);
+	border-radius: var(--cst-radius);
 	color: var(--cst-text);
+	margin: 1.25em 0;
+	padding: var(--cst-space);
 }
 
 .cokama-st * {
@@ -44,18 +48,32 @@
 	flex: 1 1 16rem;
 }
 
-.cokama-st__search input[type="search"] {
+.cokama-st__search input[type="search"],
+.cokama-st__tools input,
+.cokama-st__tools select {
 	flex: 1 1 auto;
 	min-width: 8rem;
 	padding: 0.4rem 0.6rem;
 	border: 1px solid var(--cst-line);
-	border-radius: 4px;
+	border-radius: var(--cst-radius);
+	background: var(--cst-surface);
+	color: var(--cst-text);
 	font: inherit;
+}
+
+.cokama-st__tools {
+	color: var(--cst-text);
 }
 
 .cokama-st__count {
 	color: var(--cst-muted);
 	font-size: 0.9em;
+}
+
+/* Minimal has no table rules, so its controls keep a faint outline. */
+.cokama-st--preset-minimal .cokama-st__tools input,
+.cokama-st--preset-minimal .cokama-st__tools select {
+	border-color: #dfe3e8;
 }
 
 .cokama-st__pager {
@@ -70,9 +88,10 @@
 
 .cokama-st__pager button {
 	padding: 0.35rem 0.7rem;
-	border: 1px solid var(--cst-line);
-	background: var(--cst-surface);
-	border-radius: 4px;
+	border: 1px solid var(--cst-button-border, var(--cst-line));
+	background: var(--cst-button-bg, var(--cst-surface));
+	color: var(--cst-text);
+	border-radius: var(--cst-radius);
 	cursor: pointer;
 	font: inherit;
 }
@@ -158,7 +177,7 @@
 }
 
 .cokama-st__table a {
-	color: var(--cst-accent);
+	color: var(--cst-accent-ink, var(--cst-accent));
 	text-decoration: underline;
 }
 
@@ -198,8 +217,8 @@
 }
 
 .cokama-st mark {
-	background: #fff3a3;
-	color: inherit;
+	background: var(--cst-badge-bg, #eef2f7);
+	color: var(--cst-badge-text, inherit);
 	padding: 0 0.1em;
 }
 
@@ -326,7 +345,7 @@
 	}
 
 	.cokama-st--phone-cards .cokama-st__table td {
-		border-bottom: 1px solid #f0f0f1;
+		border-bottom: 1px solid var(--cst-line);
 		padding: 0.5rem 0;
 	}
 

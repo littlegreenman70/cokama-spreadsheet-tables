@@ -81,6 +81,7 @@ const FORBIDDEN = [
 	'.notice:not(.cokama-notice)',
 	'.elementor-license-banner',
 	'#elementor-notice-bar',
+	'.e-notice-bar',
 	'.jupiterx-corner-buttons',
 ];
 
@@ -110,9 +111,57 @@ async function assertClean(page) {
 	}
 }
 
+
+async function assertNoUnwantedContent(page) {
+	const problems = await page.evaluate(() => {
+		const visible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0' && box.width > 0 && box.height > 0;
+		};
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let node;
+		while ((node = walker.nextNode())) {
+			const text = (node.nodeValue || '').trim();
+			if (!text || !node.parentElement || !visible(node.parentElement)) {
+				continue;
+			}
+			if (/Activate Your License|Activate your license/i.test(text) || /E2E|\d{10}/.test(text)) {
+				badText.push(text.slice(0, 160));
+			}
+		}
+		const pink = [];
+		document.querySelectorAll('body *').forEach((element) => {
+			if (!visible(element)) {
+				return;
+			}
+			const bg = window.getComputedStyle(element).backgroundColor || '';
+			const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/);
+			if (!match) {
+				return;
+			}
+			const r = Number(match[1]);
+			const g = Number(match[2]);
+			const alpha = match[4] === undefined ? 1 : Number(match[4]);
+			if (alpha > 0.05 && r > 180 && g < 80) {
+				pink.push(element.tagName + '.' + element.className + ' ' + bg);
+			}
+		});
+		return { badText, pink };
+	});
+	if (problems.badText.length) {
+		throw new Error('Unwanted visible text: ' + problems.badText.join(' | '));
+	}
+	if (problems.pink.length) {
+		throw new Error('Pink/magenta background visible: ' + problems.pink.slice(0, 8).join(' | '));
+	}
+}
+
 async function shot(page, name, options) {
 	fs.mkdirSync(SHOTS, { recursive: true });
 	await assertClean(page);
+	await assertNoUnwantedContent(page);
 	await page.screenshot(Object.assign({ path: path.join(SHOTS, name) }, options || {}));
 }
 
@@ -122,6 +171,7 @@ function captureUrl(url) {
 
 async function cropShot(page, selector, name, pad = 36) {
 	await assertClean(page);
+	await assertNoUnwantedContent(page);
 	const rect = await page.locator(selector).first().evaluate((el) => {
 		const box = el.getBoundingClientRect();
 		return { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height };
@@ -153,7 +203,10 @@ test.describe('wordpress.org screenshots', () => {
 	test.beforeAll(() => {
 		fs.mkdirSync(SHOTS, { recursive: true });
 		for (const id of tableIds()) {
-			wp(['post', 'delete', id, '--force']);
+			const title = wp(['post', 'get', id, '--field=post_title']);
+			if (/E2E|\d{10}/i.test(title)) {
+				wp(['post', 'delete', id, '--force']);
+			}
 		}
 		for (const title of PAGES.concat(['E2E timetable', 'E2E Elementor table'])) {
 			const id = pageId(title);
@@ -164,7 +217,7 @@ test.describe('wordpress.org screenshots', () => {
 		const pages = wp(['post', 'list', '--post_type=page', '--post_status=any', '--format=ids', '--posts_per_page=-1']) || '';
 		for (const id of pages.split(/\s+/).filter(Boolean)) {
 			const title = wp(['post', 'get', id, '--field=post_title']);
-			if (title.indexOf('E2E ') === 0) {
+			if (/E2E|\d{10}/i.test(title)) {
 				wp(['post', 'delete', id, '--force']);
 			}
 		}

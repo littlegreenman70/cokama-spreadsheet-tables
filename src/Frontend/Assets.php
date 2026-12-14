@@ -33,12 +33,11 @@ final class Assets {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'wp_enqueue_scripts', array( $this, 'register' ), 5 );
-		add_action( 'enqueue_block_editor_assets', array( $this, 'register' ), 5 );
+		add_action( 'init', array( $this, 'register' ), 5 );
 	}
 
 	/**
-	 * Register the handles. Both the front end and the block editor use them.
+	 * Register the handles on init so other plugins can depend on them at any hook.
 	 *
 	 * @return void
 	 */

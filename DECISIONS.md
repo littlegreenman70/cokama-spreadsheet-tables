@@ -51,3 +51,8 @@
 - **Capture now refuses dirty screens.** `capture.spec.js` deactivates Complianz around a run and checks the DOM for cookie boxes and plugin notices before every `shot` and `cropShot`, failing instead of writing the file. Wizard screenshot 06 was retaken because the picker now shows seven cards; the other captures were verified clean against the same selectors.
 - **CI drops the Microsoft apt index before installing Subversion.** GitHub's `ubuntu-latest` image now fails `apt-get update` on that 403 index, so the WordPress test library installer never got `svn`. The job only needs Ubuntu's own packages.
 - **The theme contact sheet is labelled for review.** Labels read Clean, Minimal, Striped, Bold, Dark, Soft cards and Keep my spreadsheet's look, and the same sheet is copied into `.wordpress-org/theme-contact-sheet.png`.
+- 2026-12-14: The whole table block, including title, filters, tools and footer, sits on the theme surface. Dark and Soft cards therefore keep every label inside their own surface instead of inheriting page ink.
+- 2026-12-14: `accent-ink` is used for headings and control outlines when a pale accent would fail AA on the theme background.
+- 2026-12-14: Strauss leaves a global HTMLPurifier copy and Composer loader global classes behind; the build cleans both and fails if any class under `vendor-prefixed/` is not prefixed.
+- 2026-12-14: Theme gallery screenshots come from real front-end pages with CSS and JS, not a bare HTML harness, so visitor controls and layout match the plugin.
+- 2026-12-14: Free table assets register on `init` instead of only `wp_enqueue_scripts` and `enqueue_block_editor_assets`, so Pro's dependency is always registered before any enqueue point and the debug log stays clean.

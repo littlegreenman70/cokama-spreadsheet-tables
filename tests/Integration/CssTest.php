@@ -86,4 +86,41 @@ final class CssTest extends WP_UnitTestCase {
 			$this->assertSame( '', \Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme::warning( $theme, '#2271b1' ), $theme );
 		}
 	}
+
+	/**
+	 * Every piece of text in the themed block passes AA, including controls,
+	 * badges, buttons and the footer, with the default accent and a pale one.
+	 *
+	 * @return void
+	 */
+	public function test_every_text_pair_passes_aa_with_default_and_pale_accent() {
+		$theme = \Cokama\SpreadsheetTables\Vendor\Cokama\Import\Theme\Theme::class;
+		foreach ( array( 'clean', 'minimal', 'striped', 'bold', 'dark', 'soft' ) as $id ) {
+			foreach ( array( '#2271b1', '#ffe066' ) as $accent ) {
+				$tokens = $theme::tokens( $id, $accent );
+				$page   = 'transparent' === $tokens['bg'] ? '#ffffff' : $tokens['bg'];
+				$surface = 'transparent' === $tokens['surface'] ? $page : $tokens['surface'];
+				$heading = isset( $tokens['heading'] ) ? $tokens['heading'] : '#1d2327';
+				$pairs  = array(
+					'title'      => array( $heading, $surface ),
+					'caption'    => array( $heading, $surface ),
+					'body'       => array( $tokens['text'], $surface ),
+					'footer'     => array( $tokens['muted'], $surface ),
+					'control'    => array( $tokens['text'], $surface ),
+					'badge'      => array( $tokens['badge-text'], 'transparent' === $tokens['badge-bg'] ? $surface : $tokens['badge-bg'] ),
+					'button'     => array( $tokens['accent-ink'], 'transparent' === $tokens['button-bg'] ? $surface : $tokens['button-bg'] ),
+					'button on'  => array( $tokens['accent-text'], $tokens['accent'] ),
+					'header'     => array( $tokens['header-text'], 'transparent' === $tokens['header-bg'] ? $page : $tokens['header-bg'] ),
+				);
+				foreach ( $pairs as $label => $pair ) {
+					$ratio = $theme::contrast( $pair[0], $pair[1] );
+					$this->assertGreaterThanOrEqual(
+						$theme::AA,
+						$ratio,
+						$id . ' ' . $accent . ' ' . $label . ' ' . $pair[0] . ' on ' . $pair[1] . ' = ' . round( $ratio, 2 )
+					);
+				}
+			}
+		}
+	}
 }
