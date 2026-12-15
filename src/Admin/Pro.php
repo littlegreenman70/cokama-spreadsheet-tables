@@ -26,7 +26,7 @@ final class Pro {
 	 *
 	 * @var string
 	 */
-	const URL = 'https://cokama.com/tools/cokama-spreadsheet-tables/?utm_source=wp-plugin&utm_medium=link&utm_campaign=st-free';
+	const URL = 'https://cokama.com/plugins/cokama-spreadsheet-tables/?utm_source=wp-plugin&utm_medium=link&utm_campaign=st-free';
 
 	/**
 	 * Print the line unless this user dismissed it.

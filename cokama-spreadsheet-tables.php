@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Spreadsheet Tables
- * Plugin URI:        https://cokama.com/tools/cokama-spreadsheet-tables/
+ * Plugin URI:        https://cokama.com/plugins/cokama-spreadsheet-tables/
  * Description:       Turn Excel, ODS or CSV spreadsheets into responsive, searchable tables that keep the sheet's colours, fonts and borders.
  * Version:           1.2.22
  * Requires at least: 6.5
