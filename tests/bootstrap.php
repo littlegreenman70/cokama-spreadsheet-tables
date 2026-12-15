@@ -14,7 +14,7 @@ if ( ! $cokama_st_suite ) {
 
 if ( 'integration' !== $cokama_st_suite ) {
 	defined( 'ABSPATH' ) || define( 'ABSPATH', dirname( __DIR__ ) . '/tests/wordpress/wordpress/' );
-	define( 'COKAMA_ST_VERSION', '1.2.21' );
+	define( 'COKAMA_ST_VERSION', '1.2.22' );
 	define( 'COKAMA_ST_FILE', dirname( __DIR__ ) . '/cokama-spreadsheet-tables.php' );
 	define( 'COKAMA_ST_DIR', dirname( __DIR__ ) . '/' );
 	define( 'COKAMA_ST_URL', 'https://example.test/wp-content/plugins/cokama-spreadsheet-tables/' );

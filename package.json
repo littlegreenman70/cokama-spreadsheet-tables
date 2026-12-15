@@ -1,6 +1,6 @@
 {
   "name": "cokama-spreadsheet-tables",
-  "version": "1.2.21",
+  "version": "1.2.22",
   "private": true,
   "description": "Playwright end-to-end tests for the Cokama Spreadsheet Tables WordPress plugin.",
   "scripts": {
