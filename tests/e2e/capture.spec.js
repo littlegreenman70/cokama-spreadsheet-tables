@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { addCaptureCss: addSharedCaptureCss, assertNoLicenceBar } = require('./helpers/capture-helper');
 
 /**
  * Screenshot capture for the wordpress.org listing.
@@ -226,6 +227,8 @@ async function assertNoUnwantedContent(page) {
 	if (problems.pink.length) {
 		throw new Error('Pink/magenta background visible: ' + problems.pink.slice(0, 8).join(' | '));
 	}
+	await addSharedCaptureCss(page);
+	await assertNoLicenceBar(page, 'spreadsheet-tables');
 }
 
 async function shot(page, name, options) {

@@ -54,3 +54,9 @@
 - Done: capture guard rejects any outside fixed/sticky overlay or cookie text; Tables theme shots and contact sheets retaken clean.
 - Done: `.wordpress-org/` banners, icons and SVG built by `bin/build-assets.sh` with size, type and contrast assertions; labelled assets contact sheet built.
 - Done: readme review, wordpress.org slug/name check, zip rebuilt and verified. PR CI green. Docker smoke remains the cloud step.
+
+## Prompt 12
+
+- Done: bundled core readers updated to the real v1.2.21 source; `--local` smoke mode and shared capture helper added.
+- Done: WPCS, PHP 7.4 compat, PHPStan, PHPUnit, Playwright 9 passed (8 skipped by suite conditions), smoke --local PASS, check-suppressions 0.
+- Next: Docker smoke on PHP 7.4 and 8.4 is the cloud step.

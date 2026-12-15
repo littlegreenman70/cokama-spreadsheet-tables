@@ -58,3 +58,6 @@
 - 2026-12-14: Free table assets register on `init` instead of only `wp_enqueue_scripts` and `enqueue_block_editor_assets`, so Pro's dependency is always registered before any enqueue point and the debug log stays clean.
 - 2026-12-14: wordpress.org assets use the Cokama footer green `#2D6A4F` (computed footer background `rgb(45, 106, 79)` on local www.cokama.new), white `#FFFFFF` name and mint `#E6F2EC` tagline. The banner name measures 75.6 px on the 1544 banner, and contrast is 6.39:1 for the name and 5.56:1 for the tagline.
 - 2026-12-14: Capture overlay guard fails on any fixed or sticky element outside the plugin root that overlaps the table, or on "Accept"/"cookie" text outside the plugin. Theme shots were retaken and the contact sheets rebuilt.
+
+- 2026-12-15: The `--local` smoke mode runs the same checks against www.cokama.new with host WP-CLI in a throwaway context and skips uninstall so the shared site plugin stays active.
+- 2026-12-15: The free capture spec uses the shared capture helper to hide and assert Elementor's licence bar before screenshots.
