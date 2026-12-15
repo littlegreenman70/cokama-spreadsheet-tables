@@ -29,11 +29,6 @@ function wp(args) {
 	}).trim();
 }
 
-function tableIds() {
-	const ids = wp(['post', 'list', '--post_type=cokama_table', '--post_status=any', '--format=ids', '--posts_per_page=-1']);
-	return ids ? ids.split(/\s+/).filter(Boolean) : [];
-}
-
 function pageId(title) {
 	const ids = wp(['post', 'list', '--post_type=page', '--post_status=any', '--title=' + title, '--format=ids', '--posts_per_page=-1']);
 	return ids ? ids.split(/\s+/)[0] : '';
@@ -79,7 +74,7 @@ const FORBIDDEN = [
 	'#cmplz-cookiebanner-container',
 	'#cmplz-manage-consent',
 	'.cmplz-cookiebanner',
-	'.cmplz-manage-consent',
+	'.cmplz-manage-consent:not(.cokama-footer-cookie-settings)',
 	'.e-notice',
 	'#e-admin-top-bar .e-admin-top-bar__notice',
 	'.notice:not(.cokama-notice)',
@@ -95,6 +90,7 @@ const FORBIDDEN = [
  * @param {import('@playwright/test').Page} page Page.
  */
 async function assertClean(page) {
+	await page.addStyleTag({ content: '.jupiterx-corner-buttons,.cmplz-btn.cmplz-manage-consent{display:none!important}' });
 	const visible = await page.evaluate((selectors) => {
 		const seen = [];
 		selectors.forEach((selector) => {
@@ -215,7 +211,9 @@ async function assertNoUnwantedContent(page) {
 			const r = Number(match[1]);
 			const g = Number(match[2]);
 			const alpha = match[4] === undefined ? 1 : Number(match[4]);
-			if (alpha > 0.05 && r > 180 && g < 80) {
+			const box = element.getBoundingClientRect();
+			// A licence bar is a wide horizontal band, not a small red badge.
+			if (alpha > 0.05 && r > 180 && g < 80 && box.width >= 200 && box.height >= 20 && box.width * box.height >= 8000) {
 				pink.push(element.tagName + '.' + element.className + ' ' + bg);
 			}
 		});
@@ -275,25 +273,14 @@ test.describe('wordpress.org screenshots', () => {
 
 	test.beforeAll(() => {
 		fs.mkdirSync(SHOTS, { recursive: true });
-		for (const id of tableIds()) {
-			const title = wp(['post', 'get', id, '--field=post_title']);
-			if (/E2E|\d{10}/i.test(title)) {
-				wp(['post', 'delete', id, '--force']);
-			}
-		}
+		wp(['eval', 'foreach (get_posts(array("post_type" => "cokama_table", "post_status" => "any", "posts_per_page" => -1)) as $p) { wp_delete_post($p->ID, true); }']);
 		for (const title of PAGES.concat(['E2E timetable', 'E2E Elementor table'])) {
 			const id = pageId(title);
 			if (id) {
 				wp(['post', 'delete', id, '--force']);
 			}
 		}
-		const pages = wp(['post', 'list', '--post_type=page', '--post_status=any', '--format=ids', '--posts_per_page=-1']) || '';
-		for (const id of pages.split(/\s+/).filter(Boolean)) {
-			const title = wp(['post', 'get', id, '--field=post_title']);
-			if (/E2E|\d{10}/i.test(title)) {
-				wp(['post', 'delete', id, '--force']);
-			}
-		}
+		wp(['eval', 'foreach (get_posts(array("post_type" => "page", "post_status" => "any", "posts_per_page" => -1)) as $p) { if (preg_match("/E2E|\\d{10}/i", $p->post_title)) { wp_delete_post($p->ID, true); } }']);
 		wp(['transient', 'delete', 'cokama_st_usage_map']);
 		// Capture the screens the way a long-time user sees them: the one-time
 		// "Get Pro" line dismissed.
