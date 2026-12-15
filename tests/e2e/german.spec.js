@@ -18,7 +18,7 @@ test.describe('German translation proof', () => {
 					{
 						title: 'German table ' + Date.now(),
 						file: fixture,
-						settings: { search: true, sort: true, paging: true },
+						settings: { search: true, sort: true, paging: true, rows_per_page: 5 },
 					},
 				]),
 			}),
