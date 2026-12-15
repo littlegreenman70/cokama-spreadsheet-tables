@@ -87,7 +87,7 @@ Yes. The plugin ships with German, French, Spanish, Italian and Dutch. You can s
 == Changelog ==
 
 = 1.2.22 =
-* Version 1.2.22.
+* Maintenance release.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.
