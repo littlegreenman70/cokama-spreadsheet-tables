@@ -225,7 +225,7 @@ final class Widget extends \Elementor\Widget_Base {
 			array(
 				'label'       => __( 'Columns to show', 'cokama-spreadsheet-tables' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => 'name,price,notes',
+				'placeholder' => __( 'name,price,notes', 'cokama-spreadsheet-tables' ),
 				'description' => __( 'Comma-separated column keys. Leave empty to use the table setting.', 'cokama-spreadsheet-tables' ),
 			)
 		);

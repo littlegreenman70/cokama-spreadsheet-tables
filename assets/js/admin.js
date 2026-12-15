@@ -7,6 +7,7 @@
 (function () {
 	'use strict';
 
+	var __ = window.wp.i18n.__;
 	var cfg = window.cokamaStAdmin || {};
 
 	function copyText(value) {
@@ -49,12 +50,12 @@
 			}
 			var original = button.textContent;
 			copyText(value).then(function () {
-				button.textContent = cfg.copied || 'Copied';
+				button.textContent = cfg.copied || __('Copied', 'cokama-spreadsheet-tables');
 				window.setTimeout(function () {
 					button.textContent = original;
 				}, 1600);
 			}).catch(function () {
-				button.textContent = cfg.error || 'Copy failed';
+				button.textContent = cfg.error || __('Copy failed', 'cokama-spreadsheet-tables');
 			});
 		});
 	}
@@ -88,7 +89,7 @@
 			if (!link) {
 				return;
 			}
-			var message = link.getAttribute('data-confirm') || 'Delete this table?';
+			var message = link.getAttribute('data-confirm') || __('Delete this table?', 'cokama-spreadsheet-tables');
 			if (!window.confirm(message)) {
 				event.preventDefault();
 			}

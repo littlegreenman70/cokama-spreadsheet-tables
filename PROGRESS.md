@@ -60,3 +60,8 @@
 - Done: bundled core readers updated to the real v1.2.21 source; `--local` smoke mode and shared capture helper added.
 - Done: WPCS, PHP 7.4 compat, PHPStan, PHPUnit, Playwright 9 passed (8 skipped by suite conditions), smoke --local PASS, check-suppressions 0.
 - Next: Docker smoke on PHP 7.4 and 8.4 is the cloud step.
+
+## Prompt 14
+
+- Done: all PHP/JS strings translatable with literal domain and translator comments; `.pot`, five draft locales (`.po`, `.mo`, `.json`), `bin/check-i18n.sh`, `bin/build-i18n.sh`, `composer i18n`; PHPUnit `TranslationTest`; Playwright `german.spec.js`; German capture script wired as the last capture step.
+- Next for nightly review: run full checks, Playwright into German and retake screenshots including German shots.

@@ -1,0 +1,114 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:25+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "block\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Clean": [
+                "\u00c9pur\u00e9"
+            ],
+            "Minimal": [
+                "Minimal"
+            ],
+            "Striped": [
+                "Ray\u00e9"
+            ],
+            "Bold": [
+                "Audacieux"
+            ],
+            "Dark": [
+                "Sombre"
+            ],
+            "Soft cards": [
+                "Cartes douces"
+            ],
+            "Show": [
+                "Afficher"
+            ],
+            "On phones": [
+                "Sur les t\u00e9l\u00e9phones"
+            ],
+            "Search box": [
+                "Zone de recherche"
+            ],
+            "Paging": [
+                "Pagination"
+            ],
+            "Rows per page": [
+                "Lignes par page"
+            ],
+            "Table": [
+                "Tableau"
+            ],
+            "Cokama Table": [
+                "Cokama Table"
+            ],
+            "Choose a table": [
+                "Choisissez un tableau"
+            ],
+            "Cokama table": [
+                "Tableau Cokama"
+            ],
+            "Create a new table": [
+                "Cr\u00e9er un nouveau tableau"
+            ],
+            "Use the table setting": [
+                "Utiliser le param\u00e8tre de table"
+            ],
+            "On": [
+                "Sur"
+            ],
+            "Off": [
+                "D\u00e9sactiv\u00e9"
+            ],
+            "Scroll sideways": [
+                "Faire d\u00e9filer lat\u00e9ralement"
+            ],
+            "Show as cards": [
+                "Afficher sous forme de cartes"
+            ],
+            "Theme for this placement": [
+                "Th\u00e8me pour ce stage"
+            ],
+            "Columns to show": [
+                "Colonnes \u00e0 afficher"
+            ],
+            "Comma-separated column keys. Leave empty to use the table setting.": [
+                "Cl\u00e9s de colonnes s\u00e9par\u00e9es par des virgules. Laissez vide pour utiliser le param\u00e8tre de table."
+            ],
+            "Edit this table": [
+                "Modifier ce tableau"
+            ],
+            "This page": [
+                "Cette page"
+            ],
+            "Hide": [
+                "Masquer"
+            ],
+            "Sorting": [
+                "Tri"
+            ],
+            "Hide some columns": [
+                "Masquer certaines colonnes"
+            ],
+            "Leave empty to use the table setting.": [
+                "Laissez vide pour utiliser le param\u00e8tre de table."
+            ],
+            "Choose a table in the sidebar, or create one first.": [
+                "Choisissez un tableau dans la barre lat\u00e9rale ou cr\u00e9ez-en un d'abord."
+            ],
+            "Create a table": [
+                "Cr\u00e9er un tableau"
+            ],
+            "The preview is not available in this editor.": [
+                "L'aper\u00e7u n'est pas disponible dans cet \u00e9diteur."
+            ]
+        }
+    }
+}

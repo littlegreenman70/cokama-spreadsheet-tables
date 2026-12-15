@@ -35,6 +35,7 @@ FILES=(
 	assets
 	block
 	src
+	languages
 	vendor-prefixed
 )
 

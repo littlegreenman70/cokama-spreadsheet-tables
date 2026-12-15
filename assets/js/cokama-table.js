@@ -7,6 +7,8 @@
 (function () {
 	'use strict';
 
+	var __ = window.wp.i18n.__;
+	var sprintf = window.wp.i18n.sprintf;
 	var strings = window.cokamaStTable || {};
 
 	/**
@@ -135,8 +137,8 @@
 			searchWrap = create('div', 'cokama-st__search');
 			input = create('input');
 			input.type = 'search';
-			input.setAttribute('aria-label', text(strings.searchLabel, 'Search this table'));
-			input.placeholder = text(strings.searchLabel, 'Search this table');
+			input.setAttribute('aria-label', text(strings.searchLabel, __('Search this table', 'cokama-spreadsheet-tables')));
+			input.placeholder = text(strings.searchLabel, __('Search this table', 'cokama-spreadsheet-tables'));
 			input.addEventListener('input', function () {
 				window.clearTimeout(self.timer);
 				self.timer = window.setTimeout(function () {
@@ -163,9 +165,9 @@
 
 		if (this.paging && !this.remote) {
 			this.pager = create('div', 'cokama-st__pager');
-			this.previous = create('button', '', text(strings.previous, 'Previous page'));
+			this.previous = create('button', '', text(strings.previous, __('Previous page', 'cokama-spreadsheet-tables')));
 			this.previous.type = 'button';
-			this.next = create('button', '', text(strings.next, 'Next page'));
+			this.next = create('button', '', text(strings.next, __('Next page', 'cokama-spreadsheet-tables')));
 			this.next.type = 'button';
 			this.pageLabel = create('span', 'cokama-st__page');
 
@@ -190,9 +192,9 @@
 
 		if (this.paging && this.remote) {
 			this.pager = create('div', 'cokama-st__pager');
-			this.previous = create('button', '', text(strings.previous, 'Previous page'));
+			this.previous = create('button', '', text(strings.previous, __('Previous page', 'cokama-spreadsheet-tables')));
 			this.previous.type = 'button';
-			this.next = create('button', '', text(strings.next, 'Next page'));
+			this.next = create('button', '', text(strings.next, __('Next page', 'cokama-spreadsheet-tables')));
 			this.next.type = 'button';
 			this.pageLabel = create('span', 'cokama-st__page');
 			this.previous.addEventListener('click', function () {
@@ -398,10 +400,10 @@
 			return;
 		}
 		if (total === 1) {
-			this.count.textContent = text(strings.oneRow, '1 row');
+			this.count.textContent = text(strings.oneRow, __('1 row', 'cokama-spreadsheet-tables'));
 			return;
 		}
-		var template = text(strings.rows, '%s rows');
+		var template = text(strings.rows, __('%s rows', 'cokama-spreadsheet-tables'));
 		this.count.textContent = template.replace('%s', String(total));
 	};
 
@@ -416,7 +418,7 @@
 		if (!this.pager) {
 			return;
 		}
-		var template = text(strings.page, 'Page {page} of {pages}');
+		var template = text(strings.page, __('Page {page} of {pages}', 'cokama-spreadsheet-tables'));
 		this.pageLabel.textContent = template.replace('{page}', String(this.page)).replace('{pages}', String(this.pages));
 		this.previous.disabled = this.page <= 1;
 		this.next.disabled = this.page >= this.pages;
@@ -433,7 +435,7 @@
 		if (empty) {
 			if (!row) {
 				row = create('tr', 'cokama-st__no-results');
-				var cell = create('td', '', text(strings.noResults, 'No rows match that search.'));
+				var cell = create('td', '', text(strings.noResults, __('No rows match that search.', 'cokama-spreadsheet-tables')));
 				cell.colSpan = this.table.querySelectorAll('thead th').length || 1;
 				row.appendChild(cell);
 				this.body.appendChild(row);
@@ -484,7 +486,7 @@
 			})
 			.catch(function () {
 				if (self.count) {
-					self.count.textContent = text(strings.error, 'That page could not be loaded. Please try again.');
+					self.count.textContent = text(strings.error, __('That page could not be loaded. Please try again.', 'cokama-spreadsheet-tables'));
 				}
 			});
 	};

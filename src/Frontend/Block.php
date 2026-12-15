@@ -55,6 +55,7 @@ final class Block {
 				'render_callback' => array( $this, 'render' ),
 			)
 		);
+		wp_set_script_translations( 'cokama-table-editor-script', 'cokama-spreadsheet-tables', COKAMA_ST_DIR . 'languages' );
 	}
 
 	/**

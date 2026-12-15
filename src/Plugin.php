@@ -7,6 +7,7 @@
 
 namespace Cokama\SpreadsheetTables;
 
+use Cokama\SpreadsheetTables\Vendor\Cokama\Import\Support\Strings;
 use Cokama\SpreadsheetTables\Vendor\Cokama\Core\Core;
 use Cokama\SpreadsheetTables\Admin\Admin;
 use Cokama\SpreadsheetTables\Elementor\Elementor;
@@ -65,6 +66,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function boot() {
+		Strings::set_text_domain( 'cokama-spreadsheet-tables' );
 		self::instance();
 	}
 

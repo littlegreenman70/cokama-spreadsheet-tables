@@ -65,6 +65,10 @@ Open the table row and choose **Re-import**. Upload the newer file or fetch the 
 
 Only if you use **Import once from a web address** and click Import. See External services below.
 
+= Can I help with translations? =
+
+Yes. The plugin ships with German, French, Spanish, Italian and Dutch. You can suggest or improve translations on translate.wordpress.org.
+
 == Screenshots ==
 
 1. A spreadsheet on a page, keeping its own colours, borders and merged title.
@@ -83,6 +87,7 @@ Only if you use **Import once from a web address** and click Import. See Externa
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * First release.
 
 == External services ==

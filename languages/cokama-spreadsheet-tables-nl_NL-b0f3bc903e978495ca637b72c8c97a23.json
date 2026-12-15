@@ -1,0 +1,114 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:25+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "block\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Clean": [
+                "Strak"
+            ],
+            "Minimal": [
+                "Minimaal"
+            ],
+            "Striped": [
+                "Gestreept"
+            ],
+            "Bold": [
+                "Vet"
+            ],
+            "Dark": [
+                "Donker"
+            ],
+            "Soft cards": [
+                "Zachte kaarten"
+            ],
+            "Show": [
+                "Toon"
+            ],
+            "On phones": [
+                "Op telefoons"
+            ],
+            "Search box": [
+                "Zoekvak"
+            ],
+            "Paging": [
+                "Paging"
+            ],
+            "Rows per page": [
+                "Rijen per pagina"
+            ],
+            "Table": [
+                "Tabel"
+            ],
+            "Cokama Table": [
+                "Cokama Table"
+            ],
+            "Choose a table": [
+                "Kies een tafel"
+            ],
+            "Cokama table": [
+                "Cokama tabel"
+            ],
+            "Create a new table": [
+                "Maak een nieuwe tabel"
+            ],
+            "Use the table setting": [
+                "Gebruik de tafelsetting"
+            ],
+            "On": [
+                "Aan"
+            ],
+            "Off": [
+                "Uit"
+            ],
+            "Scroll sideways": [
+                "Zijwaarts scrollen"
+            ],
+            "Show as cards": [
+                "Toon als kaarten"
+            ],
+            "Theme for this placement": [
+                "Thema voor deze plaatsing"
+            ],
+            "Columns to show": [
+                "Kolommen om weer te geven"
+            ],
+            "Comma-separated column keys. Leave empty to use the table setting.": [
+                "Door komma's gescheiden kolomsleutels. Laat leeg om de tafelsetting te gebruiken."
+            ],
+            "Edit this table": [
+                "Bewerk deze tabel"
+            ],
+            "This page": [
+                "Deze pagina"
+            ],
+            "Hide": [
+                "Verbergen"
+            ],
+            "Sorting": [
+                "Sorteren"
+            ],
+            "Hide some columns": [
+                "Verberg enkele kolommen"
+            ],
+            "Leave empty to use the table setting.": [
+                "Laat leeg om de tafelsetting te gebruiken."
+            ],
+            "Choose a table in the sidebar, or create one first.": [
+                "Kies een tabel in de zijbalk, of maak er eerst een aan."
+            ],
+            "Create a table": [
+                "Maak een tabel"
+            ],
+            "The preview is not available in this editor.": [
+                "Het voorbeeld is niet beschikbaar in deze editor."
+            ]
+        }
+    }
+}

@@ -8,6 +8,8 @@
 (function () {
 	'use strict';
 
+	var __ = window.wp.i18n.__;
+	var sprintf = window.wp.i18n.sprintf;
 	var cfg = window.cokamaStWizard || {};
 	var root = document.getElementById('cokama-st-wizard');
 	if (!root) {
@@ -69,7 +71,7 @@
 		if (!errors) {
 			return;
 		}
-		errors.textContent = message || str('error');
+		errors.textContent = message || str('error') || __('Something went wrong. Please try again.', 'cokama-spreadsheet-tables');
 		errors.hidden = false;
 		errors.focus();
 	}
@@ -410,7 +412,7 @@
 		table.className = 'cokama-st__table';
 		var caption = document.createElement('caption');
 		caption.className = 'cokama-st__caption';
-		caption.textContent = (titleInput && titleInput.value.trim()) || 'Table';
+		caption.textContent = (titleInput && titleInput.value.trim()) || __('Table', 'cokama-spreadsheet-tables');
 		table.appendChild(caption);
 
 		if (state.headerRows > 0) {
@@ -519,7 +521,7 @@
 			if (checkbox('cokama-st-updated')) {
 				var updated = document.createElement('p');
 				updated.className = 'cokama-st__updated';
-				updated.textContent = 'Last updated today';
+				updated.textContent = __('Last updated today', 'cokama-spreadsheet-tables');
 				shell.appendChild(updated);
 			}
 			host.appendChild(shell);
@@ -532,7 +534,8 @@
 		if (totalBox) {
 			var total = state.preview && typeof state.preview.total_rows === 'number' ? state.preview.total_rows : state.rows.length;
 			var shown = Math.min(state.rows.length, 20);
-			totalBox.textContent = shown + ' of ' + total + ' rows shown in this preview.';
+			/* translators: 1: rows shown, 2: total rows. */
+			totalBox.textContent = sprintf(__('%1$d of %2$d rows shown in this preview.', 'cokama-spreadsheet-tables'), shown, total);
 		}
 
 		checkContrast();
@@ -752,11 +755,11 @@
 				return;
 			}
 			if (file.size > 10 * 1024 * 1024) {
-				showError('That file is larger than 10 MB. Remove some rows and try again.');
+				showError(__('That file is larger than 10 MB. Remove some rows and try again.', 'cokama-spreadsheet-tables'));
 				return;
 			}
 			if (!/\.(xlsx|xls|ods|csv|json)$/i.test(file.name)) {
-				showError('Use an XLSX, XLS, ODS, CSV or JSON file.');
+				showError(__('Use an XLSX, XLS, ODS, CSV or JSON file.', 'cokama-spreadsheet-tables'));
 				return;
 			}
 			clearError();

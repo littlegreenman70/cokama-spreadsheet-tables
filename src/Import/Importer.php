@@ -302,7 +302,7 @@ final class Importer {
 			++$filled;
 			$columns[] = array(
 				'key'   => 'column_' . $filled,
-				'label' => 'Column ' . $filled,
+				'label' => sprintf( /* translators: %d: column number. */ __( 'Column %1$d', 'cokama-spreadsheet-tables' ), $filled ),
 				'type'  => 'text',
 			);
 		}

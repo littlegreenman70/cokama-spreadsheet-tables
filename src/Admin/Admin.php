@@ -109,7 +109,8 @@ final class Admin {
 		wp_enqueue_style( 'cokama-st-admin', COKAMA_ST_URL . 'assets/css/admin.css', array(), COKAMA_ST_VERSION );
 		wp_enqueue_style( 'cokama-st-table', COKAMA_ST_URL . 'assets/css/table.css', array(), COKAMA_ST_VERSION );
 
-		wp_enqueue_script( 'cokama-st-admin', COKAMA_ST_URL . 'assets/js/admin.js', array(), COKAMA_ST_VERSION, true );
+		wp_enqueue_script( 'cokama-st-admin', COKAMA_ST_URL . 'assets/js/admin.js', array( 'wp-i18n' ), COKAMA_ST_VERSION, true );
+		wp_set_script_translations( 'cokama-st-admin', 'cokama-spreadsheet-tables', COKAMA_ST_DIR . 'languages' );
 		wp_localize_script(
 			'cokama-st-admin',
 			'cokamaStAdmin',
@@ -137,10 +138,12 @@ final class Admin {
 		wp_enqueue_script(
 			'cokama-st-wizard',
 			COKAMA_ST_URL . 'assets/js/admin-wizard.js',
-			array( 'cokama-st-admin' ),
+			array( 'cokama-st-admin', 'wp-i18n' ),
 			COKAMA_ST_VERSION,
 			true
 		);
+
+		wp_set_script_translations( 'cokama-st-wizard', 'cokama-spreadsheet-tables', COKAMA_ST_DIR . 'languages' );
 
 		$table_id = Request::integer( 'table' );
 		$initial  = null;

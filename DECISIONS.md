@@ -61,3 +61,4 @@
 
 - 2026-12-15: The `--local` smoke mode runs the same checks against www.cokama.new with host WP-CLI in a throwaway context and skips uninstall so the shared site plugin stays active.
 - 2026-12-15: The free capture spec uses the shared capture helper to hide and assert Elementor's licence bar before screenshots.
+- 2026-12-15: Prompt 14: free plugin has no `load_plugin_textdomain()` (WordPress loads wp.org translations); ships `.pot`, five 100% draft locale `.po`/`.mo`/JS `.json` files and a German Playwright proof plus German admin/front-end capture steps. German capture filenames are `15-german-admin.png` and `16-german-frontend.png`.

@@ -1,0 +1,24 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:25+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/a.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Copied": [
+                "Gekopieerd"
+            ],
+            "Copy failed": [
+                "Kopi\u00ebren mislukt"
+            ],
+            "Delete this table?": [
+                "Deze tabel verwijderen?"
+            ]
+        }
+    }
+}

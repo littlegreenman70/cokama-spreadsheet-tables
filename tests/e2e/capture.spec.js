@@ -470,4 +470,8 @@ test.describe('wordpress.org screenshots', () => {
 		await expect(page.getByRole('heading', { name: /Re-import/ })).toBeVisible();
 		await shot(page, '14-reimport.png');
 	});
+
+	test('German admin and front end screenshots', async () => {
+		execFileSync('node', [path.join(__dirname, 'capture-german.js')], { stdio: 'inherit' });
+	});
 });

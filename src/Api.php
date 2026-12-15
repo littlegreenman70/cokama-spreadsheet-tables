@@ -182,7 +182,7 @@ final class Api {
 		for ( $col = 0; $col < $columns; $col++ ) {
 			$data['columns'][] = array(
 				'key'   => 'col_' . ( $col + 1 ),
-				'label' => 'Column ' . ( $col + 1 ),
+				'label' => sprintf( /* translators: %d: column number. */ __( 'Column %1$d', 'cokama-spreadsheet-tables' ), $col + 1 ),
 			);
 		}
 
@@ -190,8 +190,8 @@ final class Api {
 			$cells = array();
 			for ( $col = 0; $col < $columns; $col++ ) {
 				$cells[] = array(
-					'v' => 0 === $row ? 'Column ' . ( $col + 1 ) : '',
-					'f' => 0 === $row ? 'Column ' . ( $col + 1 ) : '',
+					'v' => 0 === $row ? sprintf( /* translators: %d: column number. */ __( 'Column %1$d', 'cokama-spreadsheet-tables' ), $col + 1 ) : '',
+					'f' => 0 === $row ? sprintf( /* translators: %d: column number. */ __( 'Column %1$d', 'cokama-spreadsheet-tables' ), $col + 1 ) : '',
 				);
 			}
 			$data['rows'][] = $cells;

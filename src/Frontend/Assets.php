@@ -43,7 +43,8 @@ final class Assets {
 	 */
 	public function register() {
 		wp_register_style( self::STYLE, COKAMA_ST_URL . 'assets/css/table.css', array(), COKAMA_ST_VERSION );
-		wp_register_script( self::SCRIPT, COKAMA_ST_URL . 'assets/js/cokama-table.js', array(), COKAMA_ST_VERSION, true );
+		wp_register_script( self::SCRIPT, COKAMA_ST_URL . 'assets/js/cokama-table.js', array( 'wp-i18n' ), COKAMA_ST_VERSION, true );
+		wp_set_script_translations( self::SCRIPT, 'cokama-spreadsheet-tables', COKAMA_ST_DIR . 'languages' );
 		wp_localize_script(
 			self::SCRIPT,
 			'cokamaStTable',
