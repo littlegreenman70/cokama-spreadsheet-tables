@@ -1,0 +1,523 @@
+/**
+ * Cokama Spreadsheet Tables - admin screens.
+ */
+
+.cokama-st-list__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+	margin: 1rem 0;
+}
+
+.cokama-st-list__intro {
+	margin: 0;
+	max-width: 46rem;
+	color: #50575e;
+}
+
+.cokama-st-list .tablenav {
+	height: auto;
+}
+
+.cokama-st-list .cokama-st-size,
+.cokama-st-list .cokama-st-used {
+	color: #50575e;
+}
+
+.cokama-st-shortcode-cell {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+/* The shortcode and its Copy button stay on one line inside the list cell.
+   The code is allowed to shrink with an ellipsis rather than wrap onto a
+   second line. */
+.column-title .cokama-st-shortcode {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	max-width: 100%;
+}
+
+.column-title .cokama-st-shortcode code {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: #f6f7f7;
+	padding: 0.15rem 0.4rem;
+	border-radius: 3px;
+}
+
+.column-title .cokama-st-shortcode .button {
+	flex: 0 0 auto;
+}
+
+.cokama-st-shortcode-cell code {
+	background: #f6f7f7;
+	padding: 0.15rem 0.4rem;
+	border-radius: 3px;
+}
+
+.cokama-st-empty {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 2.5rem 1.5rem;
+	text-align: center;
+	max-width: 40rem;
+	margin: 2rem auto;
+}
+
+.cokama-st-empty svg {
+	width: 120px;
+	height: auto;
+	margin: 0 auto 1rem;
+	display: block;
+}
+
+.cokama-st-empty h2 {
+	margin: 0 0 0.5rem;
+}
+
+.cokama-st-empty p {
+	margin: 0 auto 1.25rem;
+	color: #50575e;
+	max-width: 30rem;
+}
+
+.cokama-st-pro {
+	margin: 1.5rem 0;
+	color: #50575e;
+	font-size: 0.95em;
+}
+
+.cokama-st-pro a {
+	color: #2271b1;
+}
+
+/* Wizard */
+
+.cokama-st-wizard {
+	max-width: 60rem;
+	margin: 1rem 0 2rem;
+}
+
+.cokama-st-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	list-style: none;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	counter-reset: none;
+}
+
+.cokama-st-steps__item {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: #787c82;
+	font-weight: 600;
+}
+
+.cokama-st-steps__number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 0.8rem;
+}
+
+.cokama-st-steps__item.is-active {
+	color: #1d2327;
+}
+
+.cokama-st-steps__item.is-active .cokama-st-steps__number {
+	background: #2271b1;
+	color: #fff;
+}
+
+.cokama-st-steps__item.is-complete .cokama-st-steps__number {
+	background: #00a32a;
+	color: #fff;
+}
+
+.cokama-st-steps__item.is-skipped {
+	opacity: 0.5;
+}
+
+.cokama-st-step {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 1.5rem;
+}
+
+.cokama-st-step h2 {
+	margin: 0 0 0.5rem;
+}
+
+.cokama-st-step h2:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 4px;
+}
+
+.cokama-st-step__intro {
+	margin: 0 0 1rem;
+	color: #50575e;
+}
+
+.cokama-st-step__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 1.5rem 0 0;
+}
+
+.cokama-st-spinner {
+	color: #50575e;
+}
+
+.cokama-st-errors {
+	background: #fcf0f1;
+	border-left: 4px solid #d63638;
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	color: #1d2327;
+}
+
+.cokama-st-muted {
+	color: #787c82;
+}
+
+.cokama-st-sources {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 0.75rem;
+	margin: 0 0 1.25rem;
+}
+
+.cokama-st-source {
+	display: flex;
+	gap: 0.5rem;
+	align-items: flex-start;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 0.85rem 1rem;
+	cursor: pointer;
+}
+
+.cokama-st-source:has(input:checked) {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.cokama-st-drop {
+	border: 2px dashed #c3c4c7;
+	border-radius: 8px;
+	padding: 1.5rem;
+	text-align: center;
+	margin: 0 0 1rem;
+	cursor: pointer;
+}
+
+.cokama-st-drop:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.cokama-st-drop.is-dragging {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.cokama-st-drop__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.cokama-st-drop__hint,
+.cokama-st-drop__name {
+	display: block;
+	margin: 0.25rem 0 0;
+	color: #50575e;
+}
+
+.cokama-st-drop__name:empty {
+	display: none;
+}
+
+.cokama-st-drop.has-file .cokama-st-drop__hint {
+	display: none;
+}
+
+.cokama-st-drop__name {
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.cokama-st-options p {
+	margin: 0.75rem 0;
+}
+
+.cokama-st-url {
+	margin: 0 0 1rem;
+}
+
+.cokama-st-url label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+
+.cokama-st-columns {
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	margin: 0 0 0.75rem;
+	overflow: hidden;
+}
+
+.cokama-st-column {
+	display: grid;
+	grid-template-columns: minmax(8rem, 2fr) minmax(9rem, 1fr) auto auto;
+	gap: 0.5rem;
+	align-items: center;
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.cokama-st-column:last-child {
+	border-bottom: 0;
+}
+
+.cokama-st-column__name {
+	margin: 0;
+}
+
+.cokama-st-column__label {
+	width: 100%;
+}
+
+.cokama-st-column__toggle {
+	white-space: nowrap;
+}
+
+.cokama-st-column .button-link {
+	padding: 0 0.25rem;
+	text-decoration: none;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.cokama-st-preview {
+	margin: 1rem 0 0;
+	padding: 1rem;
+	background: #f6f7f7;
+	border-radius: 6px;
+	overflow: auto;
+	resize: horizontal;
+	min-width: 20rem;
+	max-width: 100%;
+}
+
+.cokama-st-preview--tablet {
+	width: 720px;
+	max-width: 100%;
+}
+
+.cokama-st-preview--phone {
+	width: 375px;
+	max-width: 100%;
+}
+
+.cokama-st-preview__shell {
+	background: #fff;
+	padding: 0.75rem;
+	border-radius: 4px;
+}
+
+.cokama-st-preview .cokama-st__table {
+	font-size: 0.85rem;
+}
+
+.cokama-st-preview .cokama-st__table th,
+.cokama-st-preview .cokama-st__table td {
+	padding: 0.35rem 0.5rem;
+}
+
+/* Cards preview: the media query cannot fire inside a narrow box. */
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table,
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table tbody,
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table tr,
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table td {
+	display: block;
+	width: 100%;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table tr {
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	margin: 0 0 0.6rem;
+	padding: 0.2rem 0.5rem;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table td {
+	border-bottom: 1px solid #f0f0f1;
+	padding: 0.4rem 0;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table td:last-child {
+	border-bottom: 0;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-cards .cokama-st__table td::before {
+	content: attr(data-label);
+	display: block;
+	font-weight: 700;
+	font-size: 0.75em;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: #50575e;
+}
+
+.cokama-st-preview--phone .cokama-st--phone-hide .cokama-st-hide-phone {
+	display: none;
+}
+
+.cokama-st-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+}
+
+.cokama-st-preset {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 0.6rem 0.75rem;
+	cursor: pointer;
+}
+
+.cokama-st-preset:has(input:checked) {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.cokama-st-preset__dot {
+	display: inline-block;
+	width: 0.9rem;
+	height: 0.9rem;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.cokama-st-phones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	margin: 0 0 0.75rem;
+}
+
+.cokama-st-fieldset {
+	border: 1px solid #f0f0f1;
+	border-radius: 6px;
+	margin: 0 0 1.25rem;
+	padding: 1rem;
+}
+
+.cokama-st-fieldset legend {
+	font-weight: 700;
+	padding: 0 0.35rem;
+}
+
+.cokama-st-toggle {
+	display: block;
+	margin: 0.35rem 0;
+}
+
+.cokama-st-devices {
+	display: flex;
+	gap: 0.4rem;
+	margin: 0 0 0.75rem;
+}
+
+.cokama-st-device.is-active {
+	border-color: #2271b1;
+	color: #2271b1;
+	box-shadow: inset 0 0 0 1px #2271b1;
+}
+
+.cokama-st-contrast.is-warning {
+	display: block;
+	color: #b32d2e;
+	font-weight: 600;
+	margin-top: 0.35rem;
+}
+
+.cokama-st-hide-columns {
+	margin: 0.5rem 0 0;
+}
+
+.cokama-st-tips {
+	list-style: disc;
+	margin: 1rem 0 0 1.25rem;
+	color: #50575e;
+}
+
+.cokama-st-shortcode code {
+	font-size: 1.05rem;
+	background: #f6f7f7;
+	padding: 0.25rem 0.5rem;
+	border-radius: 3px;
+}
+
+.cokama-st-settings .form-table th {
+	width: 16rem;
+}
+
+@media screen and (max-width: 782px) {
+	.cokama-st-column {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.cokama-st-column__name,
+	.cokama-st-column__type {
+		grid-column: span 2;
+	}
+
+	.cokama-st-step {
+		padding: 1rem;
+	}
+}

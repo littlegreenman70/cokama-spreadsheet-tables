@@ -1,0 +1,1862 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Spreadsheet Tables 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-"
+"spreadsheet-tables\n"
+"POT-Creation-Date: 2026-12-15T17:24:55+00:00\n"
+"PO-Revision-Date: 2026-12-15T17:10:25+00:00\n"
+"Last-Translator: Draft translation, needs a native speaker review\n"
+"Language-Team: none\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-spreadsheet-tables\n"
+"X-Generator: Cokama draft\n"
+
+#. translators: %s: human readable date.
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:45
+#: src/Frontend/Renderer.php:215
+#, php-format
+msgid "Last updated %s"
+msgstr "Última actualización %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:46
+msgid "Could not refresh this table."
+msgstr "No se pudo actualizar esta tabla."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:47
+msgid "Showing the last good data."
+msgstr "Mostrando los últimos datos buenos."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:48
+msgid "Up"
+msgstr "arriba"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:49
+msgid "Down"
+msgstr "abajo"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:74
+#, php-format
+msgid "Front-end asset not found: %s"
+msgstr "Activo de front-end no encontrado: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:104
+msgid ""
+"Could not build the front-end asset URL. Pass the plugin main file to "
+"Assets::enqueue()."
+msgstr ""
+"No se pudo crear la URL del activo de front-end. Pase el archivo principal "
+"del complemento a Assets::enqueue()."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:151
+msgid "Text"
+msgstr "Texto"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:152
+msgid "Number"
+msgstr "Número"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:153
+msgid "Money"
+msgstr "Dinero"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:154
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:155
+msgid "Date"
+msgstr "Fecha"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:156
+msgid "Time"
+msgstr "Hora"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:157
+msgid "Day and time"
+msgstr "Día y hora"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:158
+msgid "Duration"
+msgstr "Duración"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:159
+#: src/Admin/Admin.php:229 src/Admin/Admin.php:503
+msgid "Phone"
+msgstr "Teléfono"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:160
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:161
+msgid "Link"
+msgstr "Enlace"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:162
+msgid "Long text"
+msgstr "texto largo"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:163
+msgid "Yes or no"
+msgstr "si o no"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/FieldMap.php:42
+msgid "Every mapped column needs a key."
+msgstr "Cada columna asignada necesita una clave."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:326
+msgid "Every filter rule needs a column and an operator."
+msgstr "Cada regla de filtro necesita una columna y un operador."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:331
+#, php-format
+msgid "Unknown filter operator: %s"
+msgstr "Operador de filtro desconocido: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:71
+msgid "The range is empty."
+msgstr "El rango está vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:75
+msgid "Ranges must look like A1:F40."
+msgstr "Los rangos deben verse como A1:F40."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:89
+msgid "The range end must come after its start."
+msgstr "El final de la gama debe llegar después de su inicio."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:123
+msgid "A source id is required."
+msgstr "Se requiere una identificación de fuente."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:126
+msgid "Source ids may only contain letters, numbers, hyphens and underscores."
+msgstr ""
+"Los identificadores de fuente solo pueden contener letras, números, guiones "
+"y guiones bajos."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:129
+msgid "A source type is required."
+msgstr "Se requiere un tipo de fuente."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:146
+#, php-format
+msgid "Unsupported table data schema: %s"
+msgstr "Esquema de datos de tabla no compatible: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:485
+msgid "imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z."
+msgstr "import_at debe ser una marca de tiempo UTC como 2026-12-13T15:00:00Z."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:500
+msgid "columns must be a list."
+msgstr "las columnas deben ser una lista."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:507
+msgid "Every column needs a key."
+msgstr "Cada columna necesita una clave."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:512
+#, php-format
+msgid "Duplicate column key: %s"
+msgstr "Clave de columna duplicada: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:537
+msgid "styles must be a dictionary."
+msgstr "Los estilos deben ser un diccionario."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:544
+msgid "Style ids must look like s1."
+msgstr "Los identificadores de estilo deben verse como s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:547
+#, php-format
+msgid "Style %s must be an array."
+msgstr "El estilo %s debe ser una matriz."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:565
+msgid "rows must be a list."
+msgstr "Las filas deben ser una lista."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:571
+msgid "Every row must be a list of cells."
+msgstr "Cada fila debe ser una lista de celdas."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:574
+msgid "A row has more cells than there are columns."
+msgstr "Una fila tiene más celdas que columnas."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:602
+msgid "Cell values must be finite."
+msgstr "Los valores de las celdas deben ser finitos."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:605
+msgid "Cell values must be strings, numbers, booleans or null."
+msgstr ""
+"Los valores de las celdas deben ser cadenas, números, booleanos o nulos."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:617
+msgid "Cell style ids must look like s1."
+msgstr "Los identificadores de estilo de celda deben verse como s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:736
+#, php-format
+msgid "This table has %1$d columns; the limit is %2$d."
+msgstr "Esta tabla tiene %1$d columnas; el límite es %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:743
+#, php-format
+msgid "This table has %1$d cells; the limit is %2$d."
+msgstr "Esta tabla tiene celdas %1$d; el límite es %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:749
+#, php-format
+msgid ""
+"This table uses %1$d distinct styles; the limit is %2$d. Turn off \"keep "
+"styles\" to import it."
+msgstr ""
+"Esta tabla utiliza %1$d estilos distintos; el límite es %2$d. Desactiva "
+"\"mantener estilos\" para importarlo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:41
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:50
+#, php-format
+msgid ""
+"The file%s is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS "
+"file."
+msgstr ""
+"El archivo%s es un archivo ZIP pero no una hoja de cálculo. Cargue un "
+"archivo XLSX u ODS."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:61
+#, php-format
+msgid "The file%s is not a spreadsheet, CSV or JSON file."
+msgstr "El archivo%s no es una hoja de cálculo, un archivo CSV o JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:66
+#, php-format
+msgid "The file%s is empty."
+msgstr "El archivo%s está vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:62
+msgid "Paste the Google Sheet link."
+msgstr "Pegue el enlace de Google Sheet."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:69
+msgid "That does not look like a Google Sheets link."
+msgstr "Eso no parece un enlace de Google Sheets."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:75
+msgid "That is not a docs.google.com Google Sheets link."
+msgstr "Ese no es un enlace de Google Sheets de docs.google.com."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:78
+msgid ""
+"That link does not point to a Google Sheet. Copy the address from the "
+"browser bar while the sheet is open."
+msgstr ""
+"Ese enlace no apunta a una hoja de Google. Copie la dirección de la barra "
+"del navegador mientras la hoja está abierta."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:224
+msgid ""
+"This Google Sheet is private. Set sharing to \"Anyone with the link can "
+"view\", or add a Google service account."
+msgstr ""
+"Esta hoja de Google es privada. Configure el uso compartido en \"Cualquier "
+"persona con el enlace puede ver\" o agregue una cuenta de servicio de Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:227
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:214
+#, php-format
+msgid "Google Sheets answered with HTTP %s."
+msgstr "Google Sheets respondió con HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:230
+#, php-format
+msgid "This Google Sheet is larger than the %s MB import limit."
+msgstr "Esta hoja de Google supera el límite de importación de %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:233
+msgid "The Google Sheet returned an empty file."
+msgstr "Google Sheet devolvió un archivo vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:72
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:114
+msgid "The Google service account key needs client_email and private_key."
+msgstr ""
+"La clave de la cuenta de servicio de Google necesita client_email y "
+"private_key."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:76
+msgid "The Google service account private key could not be read."
+msgstr "No se pudo leer la clave privada de la cuenta de servicio de Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:96
+msgid "The Google service account JWT could not be signed."
+msgstr "No se pudo firmar la cuenta de servicio de Google JWT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:126
+msgid "The HTTP client cannot request a Google access token."
+msgstr "El cliente HTTP no puede solicitar un token de acceso de Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:147
+msgid ""
+"Google refused the service account key. Check that the key is active and the "
+"Sheets API is enabled."
+msgstr ""
+"Google rechazó la clave de la cuenta de servicio. Verifique que la clave "
+"esté activa y que la API de Sheets esté habilitada."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:151
+msgid "Google did not return an access token for this service account."
+msgstr "Google no devolvió un token de acceso para esta cuenta de servicio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:177
+msgid "Paste the full Google service account JSON key."
+msgstr "Pegue la clave JSON completa de la cuenta de servicio de Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:185
+msgid "Paste the Google Sheet link or its spreadsheet id."
+msgstr ""
+"Pegue el enlace de Google Sheet o su identificación de hoja de cálculo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:211
+#, php-format
+msgid ""
+"This Google Sheet was not shared with the service account. Share it as "
+"Viewer with %s."
+msgstr ""
+"Esta hoja de Google no se compartió con la cuenta de servicio. Compártelo "
+"como Visor con %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:218
+msgid "The Google Sheet returned no rows for that tab and range."
+msgstr "The Google Sheet returned no rows for that tab and range."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:130
+msgid "This JSON source has no content."
+msgstr "Esta fuente JSON no tiene contenido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:144
+#, php-format
+msgid "This feed is not valid JSON: %s"
+msgstr "Este feed no es JSON válido: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:148
+msgid "This feed is empty JSON."
+msgstr "Este feed es JSON vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:155
+#, php-format
+msgid "The JSON path \"%s\" was not found in the feed."
+msgstr "La ruta JSON \"%s\" no se encontró en el feed."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:162
+msgid "The selected JSON value must be an object or a list."
+msgstr "El valor JSON seleccionado debe ser un objeto o una lista."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:70
+msgid "Enter a SELECT query."
+msgstr "Ingrese una consulta SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:73
+msgid "The query contains an invalid character."
+msgstr "La consulta contiene un carácter no válido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:76
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:497
+msgid "Semicolons are not allowed in a database query."
+msgstr "No se permiten puntos y coma en una consulta de base de datos."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:81
+msgid "Only a single SELECT or WITH ... SELECT query is allowed."
+msgstr "Sólo se permite una única consulta SELECT o CON... SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:84
+msgid "A WITH query must contain a SELECT."
+msgstr "Una consulta CON debe contener un SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:87
+msgid "INTO is not allowed in a read-only query."
+msgstr "INTO no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:88
+msgid "FOR UPDATE is not allowed in a read-only query."
+msgstr "FOR UPDATE no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:89
+msgid "FOR SHARE is not allowed in a read-only query."
+msgstr "FOR SHARE no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:90
+msgid "LOCK is not allowed in a read-only query."
+msgstr "LOCK no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:91
+msgid "OUTFILE is not allowed in a read-only query."
+msgstr "OUTFILE no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:92
+msgid "DUMPFILE is not allowed in a read-only query."
+msgstr "DUMPFILE no está permitido en una consulta de solo lectura."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:93
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:94
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:95
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:96
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:97
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:98
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:99
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:100
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:101
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:102
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:103
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:104
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:105
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:106
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:107
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:108
+msgid "Only SELECT queries are allowed."
+msgstr "Sólo se permiten consultas SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:109
+msgid "LOAD_FILE is not allowed."
+msgstr "LOAD_FILE is not allowed."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:110
+msgid "SLEEP is not allowed."
+msgstr "DORMIR no está permitido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:111
+msgid "BENCHMARK is not allowed."
+msgstr "No se permite el BENCHMARK."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:112
+msgid "GET_LOCK is not allowed."
+msgstr "GET_LOCK no está permitido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:113
+msgid "RELEASE_LOCK is not allowed."
+msgstr "RELEASE_LOCK no está permitido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:114
+msgid "PREPARE is not allowed."
+msgstr "PREPARAR no está permitido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:136
+msgid "The site database prefix contains unexpected characters."
+msgstr ""
+"El prefijo de la base de datos del sitio contiene caracteres inesperados."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:183
+msgid "The site database tables could not be listed."
+msgstr "No se pudieron enumerar las tablas de la base de datos del sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:200
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:260
+msgid "That table is not in this site's database."
+msgstr "Esa tabla no está en la base de datos de este sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:206
+msgid "The table columns could not be read."
+msgstr "No se pudieron leer las columnas de la tabla."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:229
+msgid "Only site administrators can read the site database."
+msgstr ""
+"Sólo los administradores del sitio pueden leer la base de datos del sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:232
+msgid "Database SQL sources are switched off on this site."
+msgstr "Las fuentes de bases de datos SQL están desactivadas en este sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:256
+msgid "Choose a table from this site's database."
+msgstr "Elija una tabla de la base de datos de este sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:278
+#, php-format
+msgid "The column \"%s\" is not in that table."
+msgstr "La columna \"%s\" no está en esa tabla."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:315
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:322
+#, php-format
+msgid "The database query failed: %s"
+msgstr "La consulta de la base de datos falló: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:344
+msgid "The database query failed."
+msgstr "La consulta de la base de datos falló."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:415
+msgid "The site database is not available."
+msgstr "La base de datos del sitio no está disponible."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:500
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:503
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:506
+msgid "Comments are not allowed in a database query."
+msgstr "No se permiten comentarios en una consulta de base de datos."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:511
+msgid "The query has an unclosed quote."
+msgstr "La consulta tiene una cotización abierta."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:61
+msgid "Paste the OneDrive or SharePoint link."
+msgstr "Pegue el enlace de OneDrive o SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:68
+msgid "That does not look like a OneDrive or SharePoint link."
+msgstr "Eso no parece un enlace de OneDrive o SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:73
+msgid "Use the https:// OneDrive or SharePoint link."
+msgstr "Utilice el enlace https:// OneDrive o SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:84
+msgid "Only 1drv.ms, onedrive.live.com and SharePoint links are accepted."
+msgstr "Sólo se aceptan enlaces 1drv.ms, onedrive.live.com y SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:158
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:174
+msgid ""
+"This link needs a Microsoft sign-in. Set the file to 'Anyone with the link "
+"can view', or use a CSV export."
+msgstr ""
+"Este enlace necesita un inicio de sesión de Microsoft. Configure el archivo "
+"como \"Cualquier persona con el enlace puede verlo\" o utilice una "
+"exportación CSV."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:161
+#, php-format
+msgid "OneDrive answered with HTTP %s."
+msgstr "OneDrive respondió con HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:164
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:143
+#, php-format
+msgid "This file is larger than the %s MB import limit."
+msgstr "Este archivo supera el límite de importación de %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:167
+msgid "The OneDrive link returned an empty file."
+msgstr "El enlace de OneDrive devolvió un archivo vacío."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/ReaderFactory.php:63
+#, php-format
+msgid "There is no reader for the source type \"%s\"."
+msgstr "No hay ningún lector para el tipo de fuente \"%s\"."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:72
+msgid "Enter the API URL."
+msgstr "Ingrese la URL de la API."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:76
+msgid "Choose a supported pagination mode."
+msgstr "Elija un modo de paginación compatible."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:136
+msgid "The API response is larger than the import limit."
+msgstr "La respuesta de la API es mayor que el límite de importación."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:140
+msgid "The API did not return valid JSON."
+msgstr "The API did not return valid JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:143
+msgid "The API returned JSON that is not a list of records."
+msgstr "La API devolvió JSON que no es una lista de registros."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:163
+#, php-format
+msgid "The API returned more than %d records; narrow the query."
+msgstr "La API devolvió más de %d registros; limitar la consulta."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:255
+#, php-format
+msgid "The API answered with HTTP %s."
+msgstr "La API respondió con HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:258
+#, php-format
+msgid "The API response is larger than the %s MB import limit."
+msgstr "La respuesta de la API es mayor que el límite de importación de %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:261
+msgid "The API returned an empty response."
+msgstr "La API devolvió una respuesta vacía."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:338
+#, php-format
+msgid "The JSON path \"%s\" was not found in the API response."
+msgstr "La ruta JSON \"%s\" no se encontró en la respuesta de la API."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:58
+msgid "This file looks like JSON. Use the JSON source type."
+msgstr "Este archivo parece JSON. Utilice el tipo de fuente JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:85
+msgid ""
+"Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this "
+"plugin does not include. Upload a CSV file instead."
+msgstr ""
+"Para leer archivos XLSX, XLS y ODS se necesita el motor de hoja de cálculo, "
+"que este complemento no incluye. En su lugar, cargue un archivo CSV."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:130
+#: src/Admin/Admin.php:901 src/Import/Importer.php:74
+#: src/Import/Importer.php:152
+msgid "The file could not be read."
+msgstr "No se pudo leer el archivo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:134
+msgid "This source has no file or content."
+msgstr "Esta fuente no tiene archivo ni contenido."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:176
+msgid "The CSV file could not be opened."
+msgstr "No se pudo abrir el archivo CSV."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:191
+#, php-format
+msgid "This CSV has more than %1$d columns; the limit is %2$d."
+msgstr "Este CSV tiene más de %1$d columnas; el límite es %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:196
+#, php-format
+msgid "This CSV has more than %1$d cells; the limit is %2$d."
+msgstr "Este CSV tiene más de %1$d celdas; el límite es %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:269
+#, php-format
+msgid "The spreadsheet could not be read: %s"
+msgstr "No se pudo leer la hoja de cálculo: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:277
+#, php-format
+msgid "There is no sheet called \"%s\" in this file."
+msgstr "No hay ninguna hoja llamada \"%s\" en este archivo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:293
+#, php-format
+msgid "This sheet has more than %1$d cells; the limit is %2$d."
+msgstr "Esta hoja tiene más de %1$d celdas; el límite es %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:627
+#, php-format
+msgid "The file type \"%s\" needs a different reader."
+msgstr "El tipo de archivo \"%s\" necesita un lector diferente."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:117
+#, php-format
+msgid "The feed answered with HTTP %d."
+msgstr "El feed respondió con HTTP %d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:123
+#, php-format
+msgid "The feed is larger than the %s MB import limit."
+msgstr "El feed supera el límite de importación de %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:126
+msgid "The feed returned an empty response."
+msgstr "El feed arrojó una respuesta vacía."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:183
+msgid "This source has no URL."
+msgstr "Esta fuente no tiene URL."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:188
+msgid "That does not look like a web address."
+msgstr "Eso no parece una dirección web."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:191
+msgid "Web addresses with a username or password are not allowed."
+msgstr "No se permiten direcciones web con nombre de usuario o contraseña."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:196
+msgid "Only http and https links can be imported."
+msgstr "Sólo se pueden importar enlaces http y https."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:204
+msgid "Use an https link. Plain http is refused unless the site allows it."
+msgstr ""
+"Utilice un enlace https. Se rechaza http simple a menos que el sitio lo "
+"permita."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:210
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:230
+msgid "Private and local addresses cannot be imported."
+msgstr "No se pueden importar direcciones privadas y locales."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:31
+msgid "The URL reader needs WordPress to be loaded."
+msgstr "El lector de URL necesita que se cargue WordPress."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:36
+#, php-format
+msgid "The feed could not be reached: %s"
+msgstr "No se pudo acceder al feed: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:61
+msgid "The REST reader needs WordPress to be loaded."
+msgstr "El lector REST necesita que se cargue WordPress."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:66
+msgid "The sign-in service could not be reached."
+msgstr "No se pudo acceder al servicio de inicio de sesión."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:66
+msgid "This table is not published."
+msgstr "Esta tabla no está publicada."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:83
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:88
+msgid "Unknown table."
+msgstr "Mesa desconocida."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:70
+msgid "WP-Cron is off and a server cron is reaching the imports."
+msgstr ""
+"WP-Cron está apagado y un cron del servidor está llegando a las "
+"importaciones."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:72
+msgid ""
+"WP-Cron is off and no server cron has reached the imports yet. Add the "
+"server cron line below."
+msgstr ""
+"WP-Cron está apagado y ningún cron del servidor ha llegado a las "
+"importaciones todavía. Agregue la línea cron del servidor a continuación."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:74
+msgid "Imports are running through WP-Cron."
+msgstr "Imports are running through WP-Cron."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:76
+msgid ""
+"No import has run yet. WP-Cron only runs when the site gets a page view; add "
+"a server cron for reliability."
+msgstr ""
+"Aún no se ha realizado ninguna importación. WP-Cron solo se ejecuta cuando "
+"el sitio obtiene una vista de página; agregue un cron de servidor para mayor "
+"confiabilidad."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:78
+msgid ""
+"WP-Cron has not run an import recently. Low-traffic sites should add the "
+"server cron line below."
+msgstr ""
+"WP-Cron no ha realizado una importación recientemente. Los sitios con poco "
+"tráfico deben agregar la línea cron del servidor a continuación."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:67
+msgid "Every minute"
+msgstr "cada minuto"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:68
+msgid "Every 2 minutes"
+msgstr "Cada 2 minutos"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:69
+msgid "Every 5 minutes"
+msgstr "Cada 5 minutos"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:70
+msgid "Every 15 minutes"
+msgstr "Cada 15 minutos"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:71
+msgid "Every 30 minutes"
+msgstr "Cada 30 minutos"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:72
+msgid "Hourly"
+msgstr "Por hora"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:73
+msgid "Daily"
+msgstr "Diariamente"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:164
+#, php-format
+msgid "Import recovered: %s"
+msgstr "Importación recuperada: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:165
+#, php-format
+msgid ""
+"The import \"%1$s\" is working again.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"La importación \"%1$s\" está funcionando nuevamente.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:167
+#, php-format
+msgid "Import failed: %s"
+msgstr "Error de importación: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:168
+#, php-format
+msgid ""
+"The import \"%1$s\" has stopped working. The last good data is still on the "
+"site.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"La importación \"%1$s\" ha dejado de funcionar. Los últimos datos válidos "
+"todavía están en el sitio.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:258
+#, php-format
+msgid "Unsupported cached table schema: %d"
+msgstr "Esquema de tabla en caché no compatible: %d"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:359
+msgid "This table could not be saved because it contains invalid text."
+msgstr "Esta tabla no se pudo guardar porque contiene texto no válido."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:375
+msgid "Stored table data is corrupt."
+msgstr "Los datos de la tabla almacenada están corruptos."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Store.php:37
+msgid ""
+"Storage prefixes may only contain lowercase letters, numbers and underscores "
+"(up to 40 characters)."
+msgstr ""
+"Storage prefixes may only contain lowercase letters, numbers and underscores "
+"(up to 40 characters)."
+
+#: vendor-prefixed/cokama/import-core/src/Style/StyleRegistry.php:100
+#, php-format
+msgid ""
+"This sheet uses more than %d distinct cell styles. Turn off \"keep styles\" "
+"to import it."
+msgstr ""
+"Esta hoja utiliza más de %d estilos de celda distintos. Desactiva \"mantener "
+"estilos\" para importarlo."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:38
+msgid "The secret could not be encrypted."
+msgstr "El secreto no se pudo cifrar."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:56
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:62
+msgid "The stored secret could not be read."
+msgstr "El secreto almacenado no se pudo leer."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:67
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:71
+msgid "The stored secret could not be read on this site."
+msgstr "El secreto almacenado no se pudo leer en este sitio."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:97
+msgid ""
+"The site secret keys are not configured, so keys cannot be stored securely."
+msgstr ""
+"Las claves secretas del sitio no están configuradas, por lo que las claves "
+"no se pueden almacenar de forma segura."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:32
+msgid "Could not create a temporary file for the upload."
+msgstr "No se pudo crear un archivo temporal para la carga."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:37
+msgid "Could not write the temporary upload file."
+msgstr "No se pudo escribir el archivo de carga temporal."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:106
+msgid "The feed returned no rows."
+msgstr "El feed no arrojó filas."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:110
+msgid "The feed columns changed. The last good data is still shown."
+msgstr ""
+"Las columnas del feed cambiaron. Aún se muestran los últimos buenos datos."
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:51 block/index.js:131
+msgid "Clean"
+msgstr "Limpio"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:80 block/index.js:132
+msgid "Minimal"
+msgstr "Minimalista"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:109
+#: block/index.js:133
+msgid "Striped"
+msgstr "Rayado"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:138
+#: block/index.js:134
+msgid "Bold"
+msgstr "Audaz"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:167
+#: block/index.js:135
+msgid "Dark"
+msgstr "Oscuro"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:196
+#: block/index.js:136
+msgid "Soft cards"
+msgstr "Tarjetas suaves"
+
+#. translators: 1: colour pair name, 2: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:483
+#, php-format
+msgid ""
+"The %1$s in the %2$s theme is hard to read. Choose a darker or lighter "
+"accent colour."
+msgstr ""
+"El %1$s en el tema %2$s es difícil de leer. Elija un color de acento más "
+"oscuro o más claro."
+
+#. translators: 1: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:499
+#, php-format
+msgid ""
+"The accent colour is too pale to read as a heading in the %s theme. Choose a "
+"darker colour."
+msgstr ""
+"El color de acento es demasiado pálido para leerlo como título en el tema "
+"%s. Elija un color más oscuro."
+
+#. Plugin Name of the plugin
+#: cokama-spreadsheet-tables.php src/Admin/Admin.php:84 src/Plugin.php:98
+msgid "Cokama Spreadsheet Tables"
+msgstr "Cokama Spreadsheet Tables"
+
+#. Plugin URI of the plugin
+#: cokama-spreadsheet-tables.php
+msgid "https://cokama.com/tools/cokama-spreadsheet-tables/"
+msgstr "https://cokama.com/tools/cokama-spreadsheet-tables/"
+
+#. Description of the plugin
+#: cokama-spreadsheet-tables.php
+msgid ""
+"Turn Excel, ODS or CSV spreadsheets into responsive, searchable tables that "
+"keep the sheet's colours, fonts and borders."
+msgstr ""
+"Convierta hojas de cálculo de Excel, ODS o CSV en tablas responsivas y con "
+"capacidad de búsqueda que mantengan los colores, fuentes y bordes de la hoja."
+
+#. Author of the plugin
+#: cokama-spreadsheet-tables.php
+msgid "iWorks Ireland"
+msgstr "iWorks Irlanda"
+
+#. Author URI of the plugin
+#: cokama-spreadsheet-tables.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#: src/Admin/Admin.php:85 src/Admin/Admin.php:279
+msgid "Tables"
+msgstr "Tablas"
+
+#: src/Admin/Admin.php:91
+msgid "Spreadsheet Tables settings"
+msgstr "Spreadsheet Tables configuración"
+
+#: src/Admin/Admin.php:92 src/Admin/Admin.php:567
+msgid "Table settings"
+msgstr "Configuraciones de mesa"
+
+#: src/Admin/Admin.php:120 assets/js/admin.js:53
+msgid "Copied"
+msgstr "Copiado"
+
+#: src/Admin/Admin.php:121 src/Admin/Admin.php:538 src/Admin/ListTable.php:272
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/Admin/Admin.php:122 src/Admin/Pro.php:48
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: src/Admin/Admin.php:212 src/Admin/Admin.php:419
+msgid "Reading the spreadsheet…"
+msgstr "Leyendo la hoja de cálculo..."
+
+#: src/Admin/Admin.php:213 src/Admin/Admin.php:519
+msgid "Saving the table…"
+msgstr "Salvando la mesa..."
+
+#: src/Admin/Admin.php:214
+msgid "Choose a file first."
+msgstr "Elija un archivo primero."
+
+#: src/Admin/Admin.php:215
+msgid "Type a web address first."
+msgstr "Primero escriba una dirección web."
+
+#: src/Admin/Admin.php:216 src/Frontend/Block.php:72
+msgid "Choose a table in the block sidebar."
+msgstr "Elija una tabla en la barra lateral del bloque."
+
+#: src/Admin/Admin.php:217
+msgid "Header row"
+msgstr "Fila de encabezado"
+
+#: src/Admin/Admin.php:218 src/Admin/Admin.php:410
+msgid "First row is the header"
+msgstr "La primera fila es el encabezado."
+
+#: src/Admin/Admin.php:219 src/Admin/Admin.php:413
+msgid "No header row"
+msgstr "Sin fila de encabezado"
+
+#: src/Admin/Admin.php:220
+msgid "Name"
+msgstr "Nombre"
+
+#: src/Admin/Admin.php:221
+msgid "Type"
+msgstr "Tipo"
+
+#: src/Admin/Admin.php:222 block/index.js:82
+msgid "Show"
+msgstr "Mostrar"
+
+#: src/Admin/Admin.php:223
+msgid "Move up"
+msgstr "Subir"
+
+#: src/Admin/Admin.php:224
+msgid "Move down"
+msgstr "Bajar"
+
+#: src/Admin/Admin.php:225 assets/js/admin-wizard.js:74
+msgid "Something went wrong. Please try again."
+msgstr "Algo salió mal. Por favor inténtalo de nuevo."
+
+#: src/Admin/Admin.php:226
+msgid ""
+"This pairing is below WCAG AA contrast. Pick a darker accent or a lighter "
+"background."
+msgstr ""
+"Este emparejamiento está por debajo del contraste WCAG AA. Elija un acento "
+"más oscuro o un fondo más claro."
+
+#: src/Admin/Admin.php:227 src/Admin/Admin.php:501
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: src/Admin/Admin.php:228 src/Admin/Admin.php:502
+msgid "Tablet"
+msgstr "tableta"
+
+#: src/Admin/Admin.php:230
+msgid "Choose at least one column to show."
+msgstr "Elija al menos una columna para mostrar."
+
+#: src/Admin/Admin.php:231 src/Admin/Admin.php:436
+msgid "Table name"
+msgstr "Nombre de la tabla"
+
+#: src/Admin/Admin.php:244 src/Admin/Admin.php:561 src/Admin/Admin.php:722
+#: src/Admin/Admin.php:755 src/Admin/Admin.php:792 src/Admin/Admin.php:825
+#: src/Admin/Admin.php:916 src/Admin/Admin.php:998 src/Admin/Admin.php:1084
+msgid "You are not allowed to manage tables on this site."
+msgstr "No tiene permiso para administrar tablas en este sitio."
+
+#: src/Admin/Admin.php:283
+msgid ""
+"Each table stays in step with the spreadsheet you imported. Re-import when "
+"the file changes."
+msgstr ""
+"Cada tabla se mantiene sincronizada con la hoja de cálculo que importó. "
+"Vuelva a importar cuando el archivo cambie."
+
+#: src/Admin/Admin.php:284 src/Admin/ListTable.php:371
+msgid "Add table"
+msgstr "Agregar tabla"
+
+#: src/Admin/Admin.php:288
+msgid "Search tables"
+msgstr "Buscar tablas"
+
+#: src/Admin/Admin.php:308 src/Admin/Admin.php:612 src/Admin/Admin.php:831
+#: src/Admin/Admin.php:1090
+msgid "That table could not be found."
+msgstr "Esa tabla no se pudo encontrar."
+
+#: src/Admin/Admin.php:316
+msgid "Edit table settings"
+msgstr "Editar la configuración de la tabla"
+
+#: src/Admin/Admin.php:316
+msgid "Add a table"
+msgstr "Agregar una tabla"
+
+#: src/Admin/Admin.php:322
+msgid "Get data"
+msgstr "Obtener datos"
+
+#: src/Admin/Admin.php:323
+msgid "Check columns"
+msgstr "Comprobar columnas"
+
+#: src/Admin/Admin.php:324
+msgid "Style"
+msgstr "Estilo"
+
+#: src/Admin/Admin.php:325
+msgid "Done"
+msgstr "Hecho"
+
+#: src/Admin/Admin.php:336
+msgid "Steps"
+msgstr "Pasos"
+
+#: src/Admin/Admin.php:370
+msgid "Where is the spreadsheet?"
+msgstr "¿Dónde está la hoja de cálculo?"
+
+#: src/Admin/Admin.php:371
+msgid ""
+"Upload a file, or import once from a web address. XLSX, XLS, ODS and CSV are "
+"all fine."
+msgstr ""
+"Cargue un archivo o importe una vez desde una dirección web. XLSX, XLS, ODS "
+"y CSV están bien."
+
+#: src/Admin/Admin.php:373
+msgid "Where the data comes from"
+msgstr "De dónde provienen los datos"
+
+#: src/Admin/Admin.php:375
+msgid "Upload a spreadsheet"
+msgstr "Sube una hoja de cálculo"
+
+#: src/Admin/Admin.php:375
+msgid "Drag a file here, or choose one."
+msgstr "Arrastra un archivo aquí o elige uno."
+
+#: src/Admin/Admin.php:377
+msgid "Import once from a web address"
+msgstr "Importar una vez desde una dirección web"
+
+#: src/Admin/Admin.php:377
+msgid ""
+"An https link to a CSV, XLSX or JSON file, including a Google Sheet "
+"published to the web."
+msgstr ""
+"An https link to a CSV, XLSX or JSON file, including a Google Sheet "
+"published to the web."
+
+#: src/Admin/Admin.php:382
+msgid "Drop a file here or choose one. Up to 10 MB."
+msgstr "Suelta un archivo aquí o elige uno. Hasta 10 MB."
+
+#: src/Admin/Admin.php:387
+msgid "Web address"
+msgstr "dirección web"
+
+#: src/Admin/Admin.php:400 src/Admin/Admin.php:637
+msgid "Keep my spreadsheet&#8217;s look"
+msgstr "Mantener el aspecto de mi hoja de cálculo&#8217;"
+
+#: src/Admin/Admin.php:401
+msgid "Optional range"
+msgstr "Gama opcional"
+
+#: src/Admin/Admin.php:403
+msgid "Leave empty for the whole sheet."
+msgstr "Dejar vacío para toda la hoja."
+
+#: src/Admin/Admin.php:405
+msgid "Sheet"
+msgstr "Hoja"
+
+#: src/Admin/Admin.php:408
+msgid "Header"
+msgstr "encabezado"
+
+#: src/Admin/Admin.php:411
+msgid "First two rows are the header"
+msgstr "Las dos primeras filas son el encabezado."
+
+#: src/Admin/Admin.php:412
+msgid "First three rows are the header"
+msgstr "Las primeras tres filas son el encabezado."
+
+#: src/Admin/Admin.php:418 src/Admin/Admin.php:445
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/Admin/Admin.php:433
+msgid "Check the columns"
+msgstr "Revisa las columnas"
+
+#: src/Admin/Admin.php:434
+msgid ""
+"Rename a column, change what it holds, hide it, or move it. The header row "
+"is protected."
+msgstr ""
+"Cambie el nombre de una columna, cambie lo que contiene, ocultela o muévala. "
+"La fila del encabezado está protegida."
+
+#: src/Admin/Admin.php:444 src/Admin/Admin.php:517
+msgid "Back"
+msgstr "Atrás"
+
+#: src/Admin/Admin.php:461
+msgid "Style and behaviour"
+msgstr "Estilo y comportamiento"
+
+#: src/Admin/Admin.php:463
+msgid "Look"
+msgstr "mira"
+
+#: src/Admin/Admin.php:470
+msgid "Accent colour"
+msgstr "Color de acento"
+
+#: src/Admin/Admin.php:475 src/Elementor/Widget.php:196 block/index.js:114
+msgid "On phones"
+msgstr "En teléfonos"
+
+#: src/Admin/Admin.php:482
+msgid "Columns to hide on phones:"
+msgstr "Columnas para ocultar en los teléfonos:"
+
+#: src/Admin/Admin.php:487
+msgid "Behaviour"
+msgstr "Comportamiento"
+
+#: src/Admin/Admin.php:488
+msgid "Sticky header row"
+msgstr "Fila de encabezado fijo"
+
+#: src/Admin/Admin.php:489
+msgid "Sticky first column"
+msgstr "Primera columna fija"
+
+#: src/Admin/Admin.php:490
+msgid "Cell borders"
+msgstr "Bordes de celda"
+
+#: src/Admin/Admin.php:491 src/Elementor/Widget.php:164
+msgid "Sortable headings"
+msgstr "Títulos ordenables"
+
+#: src/Admin/Admin.php:492 src/Elementor/Widget.php:163 block/index.js:78
+msgid "Search box"
+msgstr "Cuadro de búsqueda"
+
+#: src/Admin/Admin.php:493 src/Elementor/Widget.php:165 block/index.js:102
+msgid "Paging"
+msgstr "paginación"
+
+#: src/Admin/Admin.php:494 src/Admin/Admin.php:582 src/Elementor/Widget.php:185
+#: block/index.js:143
+msgid "Rows per page"
+msgstr "Filas por página"
+
+#: src/Admin/Admin.php:496
+msgid "Show the \"Last updated\" date"
+msgstr "Mostrar la fecha de \"Última actualización\""
+
+#: src/Admin/Admin.php:499
+msgid "Preview"
+msgstr "Vista previa"
+
+#: src/Admin/Admin.php:500
+msgid "Preview width"
+msgstr "Ancho de vista previa"
+
+#: src/Admin/Admin.php:518
+msgid "Finish"
+msgstr "terminar"
+
+#: src/Admin/Admin.php:535
+msgid "That is the table"
+msgstr "esa es la mesa"
+
+#: src/Admin/Admin.php:536
+msgid ""
+"Paste the shortcode into any page, or add the Cokama Table block or "
+"Elementor widget and pick this table."
+msgstr ""
+"Pegue el código abreviado en cualquier página o agregue el bloque Cokama "
+"Table o el widget Elementor y seleccione esta tabla."
+
+#: src/Admin/Admin.php:540
+msgid "Block editor: add the \"Cokama Table\" block and choose this table."
+msgstr ""
+"Editor de bloques: agrega el bloque \"Cokama Table\" y elige esta tabla."
+
+#: src/Admin/Admin.php:541
+msgid ""
+"Elementor: drag the \"Cokama Table\" widget into the page and choose this "
+"table."
+msgstr ""
+"Elementor: arrastre el widget \"Cokama Table\" a la página y elija esta "
+"tabla."
+
+#: src/Admin/Admin.php:542
+msgid "Classic editor: paste the shortcode where you want the table."
+msgstr "Editor clásico: pega el shortcode donde quieras la tabla."
+
+#: src/Admin/Admin.php:546
+msgid "Back to tables"
+msgstr "Volver a las mesas"
+
+#: src/Admin/Admin.php:548
+msgid "View table settings"
+msgstr "Ver configuración de la tabla"
+
+#: src/Admin/Admin.php:549
+msgid "Add another table"
+msgstr "Agregar otra tabla"
+
+#: src/Admin/Admin.php:575
+msgid "Default style"
+msgstr "Estilo predeterminado"
+
+#: src/Admin/Admin.php:585
+msgid "Original files"
+msgstr "Archivos originales"
+
+#: src/Admin/Admin.php:586
+msgid "Keep the uploaded spreadsheet after import"
+msgstr "Conservar la hoja de cálculo cargada después de la importación"
+
+#: src/Admin/Admin.php:587
+msgid ""
+"Files are stored in a folder that blocks direct access. With this off, each "
+"file is deleted once the table is saved."
+msgstr ""
+"Los archivos se almacenan en una carpeta que bloquea el acceso directo. Con "
+"esto desactivado, cada archivo se elimina una vez que se guarda la tabla."
+
+#: src/Admin/Admin.php:589
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#: src/Admin/Admin.php:590
+msgid "Remove all tables and data when the plugin is deleted"
+msgstr "Eliminar todas las tablas y datos cuando se elimine el complemento"
+
+#: src/Admin/Admin.php:591
+msgid ""
+"Off by default. With this off, deleting the plugin leaves your tables in "
+"place."
+msgstr ""
+"Desactivado de forma predeterminada. Con esto desactivado, eliminar el "
+"complemento deja las tablas en su lugar."
+
+#: src/Admin/Admin.php:595
+msgid "Save settings"
+msgstr "Guardar configuración"
+
+#. translators: %s: table name.
+#: src/Admin/Admin.php:617
+#, php-format
+msgid "Re-import %s"
+msgstr "Reimportar %s"
+
+#: src/Admin/Admin.php:624
+msgid "Your column names, types and style are kept. Only the rows change."
+msgstr ""
+"Se conservan los nombres, tipos y estilos de sus columnas. Sólo cambian las "
+"filas."
+
+#: src/Admin/Admin.php:626
+msgid "New file"
+msgstr "Nuevo archivo"
+
+#: src/Admin/Admin.php:629
+msgid "Or fetch the web address again"
+msgstr "O recuperar la dirección web nuevamente"
+
+#: src/Admin/Admin.php:632
+msgid "What should happen to the rows?"
+msgstr "¿Qué debería pasar con las filas?"
+
+#: src/Admin/Admin.php:633
+msgid "Replace the table with the new file"
+msgstr "Reemplace la tabla con el nuevo archivo."
+
+#: src/Admin/Admin.php:634
+msgid "Append the new rows to the table"
+msgstr "Agregar las nuevas filas a la tabla."
+
+#: src/Admin/Admin.php:639 src/Admin/ListTable.php:251
+msgid "Re-import"
+msgstr "Reimportar"
+
+#: src/Admin/Admin.php:657 src/Plugin.php:103
+msgid "Spreadsheets as tables, keeping their look."
+msgstr "Hojas de cálculo como tablas, manteniendo su apariencia."
+
+#. translators: %d: number of tables.
+#: src/Admin/Admin.php:737
+#, php-format
+msgid "%d table moved to trash."
+msgid_plural "%d tables moved to trash."
+msgstr[0] "La tabla %d se movió a la papelera."
+msgstr[1] "%d tablas movidas a la papelera."
+
+#: src/Admin/Admin.php:762
+msgid "Table moved to trash."
+msgstr "La mesa fue trasladada a la basura."
+
+#: src/Admin/Admin.php:768
+msgid "Table restored."
+msgstr "Mesa restaurada."
+
+#: src/Admin/Admin.php:773
+msgid "Table deleted."
+msgstr "Tabla eliminada."
+
+#: src/Admin/Admin.php:778
+msgid "That action could not be completed."
+msgstr "Esa acción no pudo completarse."
+
+#: src/Admin/Admin.php:809
+msgid "Settings saved."
+msgstr "Configuración guardada."
+
+#: src/Admin/Admin.php:858 src/Admin/Admin.php:962
+msgid "Choose a file or type a web address."
+msgstr "Elija un archivo o escriba una dirección web."
+
+#: src/Admin/Admin.php:881 src/Admin/Admin.php:1054 src/Admin/Admin.php:1072
+#: src/Admin/Admin.php:1104
+msgid "The table could not be saved."
+msgstr "No se pudo guardar la tabla."
+
+#: src/Admin/Admin.php:887
+msgid "Table re-imported."
+msgstr "Tabla reimportada."
+
+#: src/Admin/Admin.php:951 src/Admin/Admin.php:1033
+msgid "That file is no longer available. Choose it again."
+msgstr "Ese archivo ya no está disponible. Elígelo de nuevo."
+
+#: src/Admin/Admin.php:985
+msgid "The spreadsheet could not be read."
+msgstr "No se pudo leer la hoja de cálculo."
+
+#: src/Admin/Admin.php:1018
+msgid "The web address is missing."
+msgstr "Falta la dirección web."
+
+#: src/Admin/Admin.php:1126
+msgid "Not allowed."
+msgstr "No permitido."
+
+#: src/Admin/ListTable.php:66 src/Elementor/Widget.php:126
+#: src/Export/Exporter.php:145 assets/js/admin-wizard.js:415 block/index.js:62
+msgid "Table"
+msgstr "Tabla"
+
+#: src/Admin/ListTable.php:67
+msgid "Size"
+msgstr "Tamaño"
+
+#: src/Admin/ListTable.php:68
+msgid "Used on"
+msgstr "Utilizado en"
+
+#: src/Admin/ListTable.php:69
+msgid "Last edited"
+msgstr "Última edición"
+
+#: src/Admin/ListTable.php:101
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: src/Admin/ListTable.php:122
+msgid "All"
+msgstr "Todos"
+
+#: src/Admin/ListTable.php:129 src/Admin/ListTable.php:256
+msgid "Trash"
+msgstr "basura"
+
+#: src/Admin/ListTable.php:197 src/Storage/Tables.php:163
+msgid "Untitled table"
+msgstr "Mesa sin título"
+
+#: src/Admin/ListTable.php:219
+msgid "Restore"
+msgstr "Restaurar"
+
+#: src/Admin/ListTable.php:224
+msgid "Delete permanently"
+msgstr "Eliminar permanentemente"
+
+#: src/Admin/ListTable.php:238
+msgid "Edit settings"
+msgstr "Editar configuración"
+
+#. translators: 1: row count, 2: column count.
+#: src/Admin/ListTable.php:293
+#, php-format
+msgid "%1$d rows &times; %2$d columns"
+msgstr "%1$d filas &times; %2$d columnas"
+
+#: src/Admin/ListTable.php:308
+msgid "Not used yet"
+msgstr "Aún no usado"
+
+#: src/Admin/ListTable.php:316
+msgid "(no title)"
+msgstr "(sin título)"
+
+#. translators: %d: number of further pages.
+#: src/Admin/ListTable.php:324
+#, php-format
+msgid "and %d more"
+msgstr "y %d más"
+
+#: src/Admin/ListTable.php:369
+msgid "No tables yet"
+msgstr "Aún no hay mesas"
+
+#: src/Admin/ListTable.php:370
+msgid ""
+"Add your first table from an Excel, ODS or CSV file. Your colours, fonts and "
+"borders come along with it."
+msgstr ""
+"Agregue su primera tabla desde un archivo Excel, ODS o CSV. Tus colores, "
+"fuentes y bordes vienen con él."
+
+#: src/Admin/Pro.php:46
+msgid ""
+"Want editing, exports, filters and live data? Cokama All Access: every "
+"Cokama Pro plugin, $10/year + VAT, 30-day money-back →"
+msgstr ""
+"¿Quieres editar, exportar, filtrar y datos en vivo? Cokama All Access: cada "
+"complemento Cokama Pro, $10/año + IVA, devolución de dinero de 30 días →"
+
+#. translators: %d: column number.
+#: src/Api.php:185 src/Api.php:193 src/Api.php:194 src/Import/Importer.php:305
+#, php-format
+msgid "Column %1$d"
+msgstr "Columna %1$d"
+
+#: src/Elementor/Elementor.php:39
+msgid "Cokama"
+msgstr "Cokama"
+
+#: src/Elementor/Widget.php:64 src/Storage/Tables.php:78 block/index.js:169
+msgid "Cokama Table"
+msgstr "Cokama Table"
+
+#: src/Elementor/Widget.php:118 block/index.js:50
+msgid "Choose a table"
+msgstr "Elige una mesa"
+
+#: src/Elementor/Widget.php:133 block/index.js:64
+msgid "Cokama table"
+msgstr "Cokama tabla"
+
+#: src/Elementor/Widget.php:147 block/index.js:72
+msgid "Create a new table"
+msgstr "Crear una nueva tabla"
+
+#: src/Elementor/Widget.php:149
+msgid "Manage tables"
+msgstr "Administrar tablas"
+
+#: src/Elementor/Widget.php:159
+msgid "This page only"
+msgstr "Esta pagina solo"
+
+#: src/Elementor/Widget.php:173 src/Elementor/Widget.php:189
+#: src/Elementor/Widget.php:199 src/Elementor/Widget.php:208 block/index.js:81
+#: block/index.js:93 block/index.js:105 block/index.js:117 block/index.js:130
+msgid "Use the table setting"
+msgstr "Utilice la configuración de la mesa"
+
+#: src/Elementor/Widget.php:174 block/index.js:94 block/index.js:106
+msgid "On"
+msgstr "encendido"
+
+#: src/Elementor/Widget.php:175 block/index.js:95 block/index.js:107
+msgid "Off"
+msgstr "Apagado"
+
+#: src/Elementor/Widget.php:200 src/Support/Config.php:74 block/index.js:118
+msgid "Scroll sideways"
+msgstr "Desplazarse hacia los lados"
+
+#: src/Elementor/Widget.php:201 src/Support/Config.php:75 block/index.js:119
+msgid "Show as cards"
+msgstr "Mostrar como tarjetas"
+
+#: src/Elementor/Widget.php:202 src/Support/Config.php:76
+msgid "Hide chosen columns"
+msgstr "Ocultar columnas elegidas"
+
+#: src/Elementor/Widget.php:216 block/index.js:127
+msgid "Theme for this placement"
+msgstr "Tema para esta ubicación"
+
+#: src/Elementor/Widget.php:226 block/index.js:153
+msgid "Columns to show"
+msgstr "Columnas para mostrar"
+
+#: src/Elementor/Widget.php:228
+msgid "name,price,notes"
+msgstr "nombre, precio, notas"
+
+#: src/Elementor/Widget.php:229 block/index.js:155
+msgid "Comma-separated column keys. Leave empty to use the table setting."
+msgstr ""
+"Claves de columnas separadas por comas. Déjelo vacío para usar la "
+"configuración de la tabla."
+
+#: src/Elementor/Widget.php:256
+msgid "Choose a Cokama table in the widget settings."
+msgstr "Elija una tabla Cokama en la configuración del widget."
+
+#: src/Frontend/Assets.php:52 assets/js/cokama-table.js:140
+#: assets/js/cokama-table.js:141
+msgid "Search this table"
+msgstr "Buscar en esta tabla"
+
+#: src/Frontend/Assets.php:53 assets/js/cokama-table.js:438
+msgid "No rows match that search."
+msgstr "Ninguna fila coincide con esa búsqueda."
+
+#: src/Frontend/Assets.php:54 assets/js/cokama-table.js:168
+#: assets/js/cokama-table.js:195
+msgid "Previous page"
+msgstr "Pagina anterior"
+
+#: src/Frontend/Assets.php:55 assets/js/cokama-table.js:170
+#: assets/js/cokama-table.js:197
+msgid "Next page"
+msgstr "Página siguiente"
+
+#: src/Frontend/Assets.php:56 assets/js/cokama-table.js:421
+msgid "Page {page} of {pages}"
+msgstr "Página {página} de {páginas}"
+
+#. translators: %s: number of matching rows.
+#: src/Frontend/Assets.php:58 assets/js/cokama-table.js:406
+#, php-format
+msgid "%s rows"
+msgstr "%s filas"
+
+#. translators: %s: number of matching rows.
+#: src/Frontend/Assets.php:60 assets/js/cokama-table.js:403
+msgid "1 row"
+msgstr "1 fila"
+
+#: src/Frontend/Assets.php:61 assets/js/cokama-table.js:489
+msgid "That page could not be loaded. Please try again."
+msgstr "Esa página no se pudo cargar. Por favor inténtalo de nuevo."
+
+#: src/Frontend/Renderer.php:209
+msgid "Scroll sideways to see more columns."
+msgstr "Desplácese hacia los lados para ver más columnas."
+
+#: src/Frontend/Renderer.php:222
+msgid "All rows are shown. Use your browser find to search this table."
+msgstr ""
+"Se muestran todas las filas. Utilice la búsqueda de su navegador para buscar "
+"en esta tabla."
+
+#: src/Frontend/Renderer.php:721
+msgid "This table is missing or could not be read. Edit it in Cokama Tools."
+msgstr "Esta tabla falta o no se puede leer. Edítalo en Cokama Tools."
+
+#: src/Frontend/Rest.php:165
+msgid "That table is not available."
+msgstr "Esa mesa no está disponible."
+
+#: src/Import/Importer.php:108 src/Storage/Uploads.php:93
+msgid "That file is empty."
+msgstr "Ese archivo está vacío."
+
+#. translators: %s: size in megabytes.
+#: src/Import/Importer.php:114 src/Import/Importer.php:245
+#: src/Storage/Uploads.php:99
+#, php-format
+msgid "That file is larger than the %s MB import limit."
+msgstr "Ese archivo supera el límite de importación de %s MB."
+
+#: src/Import/Importer.php:124 src/Storage/Uploads.php:108
+msgid "That is not a spreadsheet, CSV or JSON file."
+msgstr "No es una hoja de cálculo, ni un archivo CSV o JSON."
+
+#: src/Import/Importer.php:224
+msgid "That address could not be reached."
+msgstr "No se pudo localizar esa dirección."
+
+#. translators: %d: HTTP status code.
+#: src/Import/Importer.php:233
+#, php-format
+msgid "That address answered with HTTP %d."
+msgstr "Esa dirección respondió con HTTP %d."
+
+#: src/Import/Importer.php:239
+msgid "That address returned an empty page."
+msgstr "Esa dirección devolvió una página vacía."
+
+#: src/Import/Importer.php:270
+msgid "Use a range like A1:F40."
+msgstr "Utilice un rango como A1:F40."
+
+#: src/Import/Importer.php:279
+msgid "Use a range like A1:F40, with the start before the end."
+msgstr "Utilice un rango como A1:F40, con el inicio antes del final."
+
+#: src/Import/Importer.php:292
+msgid "That range has no rows in this sheet."
+msgstr "Ese rango no tiene filas en esta hoja."
+
+#. translators: 1: new column count, 2: table column count.
+#: src/Import/Importer.php:435
+#, php-format
+msgid ""
+"The new file has %1$d columns and the table has %2$d. Use Replace if the "
+"columns really changed."
+msgstr ""
+"El nuevo archivo tiene %1$d columnas y la tabla tiene %2$d. Utilice "
+"Reemplazar si las columnas realmente cambiaron."
+
+#: src/Plugin.php:102
+msgid "Turn spreadsheets into responsive, searchable tables."
+msgstr ""
+"Convierta hojas de cálculo en tablas responsivas y con capacidad de búsqueda."
+
+#: src/Storage/Tables.php:77
+msgid "Cokama Tables"
+msgstr "Cokama Tables"
+
+#: src/Storage/Uploads.php:81 src/Storage/Uploads.php:211
+msgid "No file was uploaded."
+msgstr "No se subió ningún archivo."
+
+#: src/Storage/Uploads.php:87
+msgid "The upload could not be read."
+msgstr "No se pudo leer la carga."
+
+#: src/Storage/Uploads.php:119
+msgid "The file could not be saved."
+msgstr "No se pudo guardar el archivo."
+
+#: src/Storage/Uploads.php:208
+msgid "That file is larger than this server accepts."
+msgstr "Ese archivo es más grande de lo que acepta este servidor."
+
+#: src/Storage/Uploads.php:214
+msgid "The upload failed. Please try again."
+msgstr "La carga falló. Por favor inténtalo de nuevo."
+
+#: src/Support/Config.php:32
+msgid "Keep my spreadsheet's look"
+msgstr "Mantener el aspecto de mi hoja de cálculo"
+
+#: assets/js/admin-wizard.js:524
+msgid "Last updated today"
+msgstr "Última actualización hoy"
+
+#. translators: 1: rows shown, 2: total rows.
+#: assets/js/admin-wizard.js:538
+msgid "%1$d of %2$d rows shown in this preview."
+msgstr "%1$d de %2$d filas que se muestran en esta vista previa."
+
+#: assets/js/admin-wizard.js:758
+msgid "That file is larger than 10 MB. Remove some rows and try again."
+msgstr ""
+"Ese archivo tiene más de 10 MB. Elimine algunas filas e inténtelo de nuevo."
+
+#: assets/js/admin-wizard.js:762
+msgid "Use an XLSX, XLS, ODS, CSV or JSON file."
+msgstr "Utilice un archivo XLSX, XLS, ODS, CSV o JSON."
+
+#: assets/js/admin.js:58
+msgid "Copy failed"
+msgstr "Copia fallida"
+
+#: assets/js/admin.js:92
+msgid "Delete this table?"
+msgstr "¿Eliminar esta tabla?"
+
+#: block/index.js:71
+msgid "Edit this table"
+msgstr "Editar esta tabla"
+
+#: block/index.js:76
+msgid "This page"
+msgstr "esta pagina"
+
+#: block/index.js:83
+msgid "Hide"
+msgstr "Ocultar"
+
+#: block/index.js:90
+msgid "Sorting"
+msgstr "Clasificación"
+
+#: block/index.js:120
+msgid "Hide some columns"
+msgstr "Ocultar algunas columnas"
+
+#: block/index.js:147
+msgid "Leave empty to use the table setting."
+msgstr "Déjelo vacío para usar la configuración de la tabla."
+
+#: block/index.js:170
+msgid "Choose a table in the sidebar, or create one first."
+msgstr "Elija una tabla en la barra lateral o cree una primero."
+
+#: block/index.js:175
+msgid "Create a table"
+msgstr "Crear una tabla"
+
+#: block/index.js:184
+msgid "The preview is not available in this editor."
+msgstr "La vista previa no está disponible en este editor."
+
+#: block/block.json
+msgctxt "block title"
+msgid "Cokama Table"
+msgstr "Cokama Table"
+
+#: block/block.json
+msgctxt "block description"
+msgid "Show a table you imported from a spreadsheet."
+msgstr "Muestra una tabla que importaste desde una hoja de cálculo."
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr "Tabla"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "spreadsheet"
+msgstr "Hoja de cálculo"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "cokama"
+msgstr "cokama"

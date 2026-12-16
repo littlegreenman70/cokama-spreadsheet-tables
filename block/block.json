@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cokama/table",
+	"title": "Cokama Table",
+	"category": "widgets",
+	"icon": "editor-table",
+	"description": "Show a table you imported from a spreadsheet.",
+	"keywords": [
+		"table",
+		"spreadsheet",
+		"cokama"
+	],
+	"textdomain": "cokama-spreadsheet-tables",
+	"attributes": {
+		"tableId": {
+			"type": "number",
+			"default": 0
+		},
+		"search": {
+			"type": "string",
+			"default": ""
+		},
+		"sort": {
+			"type": "string",
+			"default": ""
+		},
+		"paging": {
+			"type": "string",
+			"default": ""
+		},
+		"rows": {
+			"type": "number",
+			"default": 0
+		},
+		"phone": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "string",
+			"default": ""
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:../assets/css/table.css"
+}

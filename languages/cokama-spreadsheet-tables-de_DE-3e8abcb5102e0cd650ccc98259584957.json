@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:25+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/cokama-table.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Search this table": [
+                "Durchsuchen Sie diese Tabelle"
+            ],
+            "No rows match that search.": [
+                "Mit dieser Suche stimmen keine Zeilen \u00fcberein."
+            ],
+            "Previous page": [
+                "Vorherige Seite"
+            ],
+            "Next page": [
+                "N\u00e4chste Seite"
+            ],
+            "Page {page} of {pages}": [
+                "Seite {page} von {pages}"
+            ],
+            "%s rows": [
+                "%s Zeilen"
+            ],
+            "1 row": [
+                "1 Reihe"
+            ],
+            "That page could not be loaded. Please try again.": [
+                "Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+            ]
+        }
+    }
+}

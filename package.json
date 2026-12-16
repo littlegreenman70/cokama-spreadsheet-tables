@@ -1,0 +1,19 @@
+{
+  "name": "cokama-spreadsheet-tables",
+  "version": "1.2.22",
+  "private": true,
+  "description": "Playwright end-to-end tests for the Cokama Spreadsheet Tables WordPress plugin.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:screenshots": "playwright test tests/e2e/screenshots.spec.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/littlegreenman70/cokama-spreadsheet-tables.git"
+  },
+  "license": "GPL-2.0-or-later",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,394 @@
+/**
+ * Cokama Spreadsheet Tables - front end.
+ *
+ * One wrapper per table. Accent colour and sheet styles arrive as a small
+ * scoped stylesheet added by the renderer, never as inline cell styles.
+ */
+
+.cokama-st {
+	--cst-accent: #2271b1;
+	--cst-line: #dcdcde;
+	--cst-heading: #1d2327;
+	--cst-row-alt: #f6f7f7;
+	--cst-text: #1d2327;
+	--cst-muted: #50575e;
+	--cst-surface: transparent;
+	--cst-radius: 4px;
+	--cst-space: 0;
+	--cst-shadow: none;
+	--cst-border-width: 1px;
+	background: var(--cst-surface);
+	border-radius: var(--cst-radius);
+	color: var(--cst-text);
+	margin: 1.25em 0;
+	padding: var(--cst-space);
+}
+
+.cokama-st * {
+	box-sizing: border-box;
+}
+
+.cokama-st__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 0.75rem;
+}
+
+.cokama-st__tools[hidden] {
+	display: none;
+}
+
+.cokama-st__search {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 1 1 16rem;
+}
+
+.cokama-st__search input[type="search"],
+.cokama-st__tools input,
+.cokama-st__tools select {
+	flex: 1 1 auto;
+	min-width: 8rem;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--cst-line);
+	border-radius: var(--cst-radius);
+	background: var(--cst-surface);
+	color: var(--cst-text);
+	font: inherit;
+}
+
+.cokama-st__tools {
+	color: var(--cst-text);
+}
+
+.cokama-st__count {
+	color: var(--cst-muted);
+	font-size: 0.9em;
+}
+
+/* Minimal has no table rules, so its controls keep a faint outline. */
+.cokama-st--preset-minimal .cokama-st__tools input,
+.cokama-st--preset-minimal .cokama-st__tools select {
+	border-color: #dfe3e8;
+}
+
+.cokama-st__pager {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.cokama-st__pager[hidden] {
+	display: none;
+}
+
+.cokama-st__pager button {
+	padding: 0.35rem 0.7rem;
+	border: 1px solid var(--cst-button-border, var(--cst-line));
+	background: var(--cst-button-bg, var(--cst-surface));
+	color: var(--cst-text);
+	border-radius: var(--cst-radius);
+	cursor: pointer;
+	font: inherit;
+}
+
+.cokama-st__pager button[disabled] {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.cokama-st__scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cokama-st__table {
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+	background: var(--cst-surface);
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.cokama-st__caption {
+	caption-side: top;
+	text-align: left;
+	font-weight: 700;
+	font-size: 1.05em;
+	padding: 0 0 0.5rem;
+	color: var(--cst-heading);
+}
+
+.cokama-st__table th,
+.cokama-st__table td {
+	padding: 0.5rem 0.75rem;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--cst-line);
+	white-space: normal;
+}
+
+.cokama-st__table thead th {
+	font-weight: 700;
+	background: var(--cst-header-bg, var(--cst-row-alt));
+	color: var(--cst-header-text, var(--cst-heading));
+}
+
+.cokama-st__sort {
+	all: unset;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+
+.cokama-st__sort:focus-visible {
+	outline: 2px solid var(--cst-accent);
+	outline-offset: 2px;
+}
+
+.cokama-st__sort::after {
+	content: "";
+	width: 0;
+	height: 0;
+	border-left: 4px solid transparent;
+	border-right: 4px solid transparent;
+	border-top: 5px solid currentColor;
+	opacity: 0.35;
+}
+
+[aria-sort="ascending"] .cokama-st__sort::after {
+	border-top: 0;
+	border-bottom: 5px solid currentColor;
+	opacity: 1;
+}
+
+[aria-sort="descending"] .cokama-st__sort::after {
+	opacity: 1;
+}
+
+.cokama-st__table a {
+	color: var(--cst-accent-ink, var(--cst-accent));
+	text-decoration: underline;
+}
+
+.cokama-st__table a:hover,
+.cokama-st__table a:focus {
+	text-decoration-thickness: 2px;
+}
+
+.cokama-st__hint {
+	display: none;
+	margin: 0.5rem 0 0;
+	font-size: 0.85em;
+	color: var(--cst-muted);
+}
+
+.cokama-st__updated {
+	margin: 0.5rem 0 0;
+	font-size: 0.85em;
+	color: var(--cst-muted);
+}
+
+.cokama-st__noscript,
+.cokama-st__notice {
+	margin: 0.5rem 0 0;
+	font-size: 0.9em;
+	color: var(--cst-muted);
+}
+
+.cokama-st__row--hidden {
+	display: none;
+}
+
+.cokama-st__no-results td {
+	text-align: left;
+	font-style: italic;
+	color: var(--cst-muted);
+}
+
+.cokama-st mark {
+	background: var(--cst-badge-bg, #eef2f7);
+	color: var(--cst-badge-text, inherit);
+	padding: 0 0.1em;
+}
+
+/* Cell borders, off by default */
+
+.cokama-st--bordered .cokama-st__scroll {
+	border: var(--cst-border-width) solid var(--cst-line);
+	border-radius: var(--cst-radius);
+}
+
+.cokama-st--bordered .cokama-st__table th,
+.cokama-st--bordered .cokama-st__table td {
+	border: var(--cst-border-width) solid var(--cst-line);
+}
+
+/* Presets */
+
+.cokama-st--preset-clean .cokama-st__table {
+	border-top: 2px solid var(--cst-accent);
+}
+
+.cokama-st--preset-clean .cokama-st__table thead th {
+	background: transparent;
+	border-bottom: 2px solid var(--cst-line);
+}
+
+.cokama-st--preset-striped .cokama-st__table tbody tr:nth-child(even) td {
+	background: var(--cst-row-alt);
+}
+
+.cokama-st--preset-bold .cokama-st__table thead th {
+	border-bottom: 0;
+}
+
+.cokama-st--preset-bold .cokama-st__table {
+	border-radius: var(--cst-radius);
+	overflow: hidden;
+}
+
+.cokama-st--preset-minimal .cokama-st__table thead th {
+	background: transparent;
+	font-weight: 600;
+}
+
+.cokama-st--preset-soft .cokama-st__table {
+	border-collapse: separate;
+	border-spacing: 0 0.4rem;
+}
+
+.cokama-st--preset-soft .cokama-st__table tbody td {
+	background: var(--cst-surface);
+	box-shadow: var(--cst-shadow);
+}
+
+.cokama-st--preset-soft .cokama-st__table tbody td:first-child {
+	border-radius: var(--cst-radius) 0 0 var(--cst-radius);
+}
+
+.cokama-st--preset-soft .cokama-st__table tbody td:last-child {
+	border-radius: 0 var(--cst-radius) var(--cst-radius) 0;
+}
+
+/* Sticky header and first column */
+
+.cokama-st--sticky-header .cokama-st__scroll {
+	max-height: 70vh;
+	overflow-y: auto;
+}
+
+.cokama-st--sticky-header .cokama-st__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+
+.cokama-st--sticky-first .cokama-st__table th:first-child,
+.cokama-st--sticky-first .cokama-st__table td:first-child {
+	position: sticky;
+	left: 0;
+	background: var(--cst-surface);
+	z-index: 1;
+}
+
+.cokama-st--sticky-first.cokama-st--sticky-header .cokama-st__table thead th:first-child {
+	z-index: 3;
+}
+
+/* Populated by JavaScript when the table scrolls sideways. */
+
+.cokama-st__scroll[data-scrollable="1"] + .cokama-st__hint {
+	display: block;
+}
+
+/* Phones: cards */
+
+@media screen and (max-width: 640px) {
+	.cokama-st--phone-cards .cokama-st__scroll {
+		overflow-x: visible;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table,
+	.cokama-st--phone-cards .cokama-st__table tbody,
+	.cokama-st--phone-cards .cokama-st__table tr,
+	.cokama-st--phone-cards .cokama-st__table td {
+		display: block;
+		width: 100%;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table tr {
+		border: 1px solid var(--cst-line);
+		border-radius: 6px;
+		margin: 0 0 0.75rem;
+		padding: 0.25rem 0.5rem;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table td {
+		border-bottom: 1px solid var(--cst-line);
+		padding: 0.5rem 0;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table td:last-child {
+		border-bottom: 0;
+	}
+
+	.cokama-st--phone-cards .cokama-st__table td::before {
+		content: attr(data-label);
+		display: block;
+		font-weight: 700;
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+		color: var(--cst-muted);
+		margin-bottom: 0.15rem;
+	}
+
+	.cokama-st--phone-hide .cokama-st-hide-phone {
+		display: none;
+	}
+
+	.cokama-st--phone-scroll .cokama-st__scroll[data-scrollable="1"] + .cokama-st__hint {
+		display: block;
+	}
+}
+
+/* Print: no controls, no sticky positioning. */
+
+@media print {
+	.cokama-st__tools,
+	.cokama-st__hint,
+	.cokama-st__noscript {
+		display: none !important;
+	}
+
+	.cokama-st__scroll {
+		overflow: visible;
+		max-height: none;
+	}
+
+	.cokama-st__table thead th,
+	.cokama-st__table td:first-child {
+		position: static;
+	}
+}

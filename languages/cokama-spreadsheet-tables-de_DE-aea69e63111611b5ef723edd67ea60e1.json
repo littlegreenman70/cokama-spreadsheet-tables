@@ -1,0 +1,33 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:25+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/admin-wizard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Something went wrong. Please try again.": [
+                "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut."
+            ],
+            "Table": [
+                "Tabelle"
+            ],
+            "Last updated today": [
+                "Letzte Aktualisierung heute"
+            ],
+            "%1$d of %2$d rows shown in this preview.": [
+                "%1$d von %2$d Zeilen werden in dieser Vorschau angezeigt."
+            ],
+            "That file is larger than 10 MB. Remove some rows and try again.": [
+                "Diese Datei ist gr\u00f6\u00dfer als 10 MB. Entfernen Sie einige Zeilen und versuchen Sie es erneut."
+            ],
+            "Use an XLSX, XLS, ODS, CSV or JSON file.": [
+                "Verwenden Sie eine XLSX-, XLS-, ODS-, CSV- oder JSON-Datei."
+            ]
+        }
+    }
+}
